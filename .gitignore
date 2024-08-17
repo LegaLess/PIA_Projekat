@@ -1,0 +1,9 @@
+/*
+!/.gitignore
+!/backend
+/backend/*
+!/backend/src
+
+!/frontend
+/frontend/*
+!/frontend/src
