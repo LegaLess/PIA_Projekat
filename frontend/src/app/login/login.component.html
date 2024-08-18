@@ -1,0 +1,13 @@
+<table>
+    <tr>
+        <td>Username: </td>
+        <td><input type="text" [(ngModel)]="username"></td>
+    </tr>
+    <tr>
+        <td>Password: </td>
+        <td><input type="password" [(ngModel)]="password"></td>
+    </tr>
+</table>
+<span [ngStyle]="{color: 'red'}">{{message}}</span>
+<br>
+<button (click)="login()">Login</button>
