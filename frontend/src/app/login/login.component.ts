@@ -16,6 +16,7 @@ export class LoginComponent {
   constructor(private userServis: UserService, private router: Router) { }
 
   login(){
+    console.log(this.username, this.password)
     if(this.username == "" || this.password == ""){
       this.message = "You need to enter both username and password!"
     } else {
@@ -24,11 +25,13 @@ export class LoginComponent {
           localStorage.setItem("logged", JSON.stringify(usr))
           if(usr.type == "Owner") {
             this.message = ""
-            this.router.navigate(['owner'])
+            // this.router.navigate(['owner'])
+            this.router.navigate(['profile'])
           }
           else if(usr.type == "Decorator") {
             this.message = ""
-            this.router.navigate(['decorator'])
+            // this.router.navigate(['decorator'])
+            this.router.navigate(['profile'])
           } else this.message = "Unknown user type"
         } else {
           this.message = "Didn't find a user in DB"

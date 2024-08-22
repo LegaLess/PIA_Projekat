@@ -1,0 +1,102 @@
+<div id="register" class="d-flex flex-column justify-content-center col-10 col-md-6 mx-auto my-auto fs-5">
+    <form class="d-flex w-100 flex-wrap rounded-2 p-3">
+        <div class="col-12 col-md-6 mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input [(ngModel)]="username" type="text" name="username" class="form-control fs-10" id="username" >
+        </div>
+        <div class="col-12 col-md-6 mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input [(ngModel)]="password" type="password" name="password" class="form-control fs-10" id="password">
+        </div>
+        <div [ngStyle]="{'font-size': '1rem'}" class="alert alert-danger col-12" *ngIf="message_password != ''">
+            {{message_password}}
+        </div>
+        <div class="col-12 col-md-6 mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input [(ngModel)]="name" type="text" name="name" class="form-control fs-10" id="name">
+        </div>
+        <div class="col-12 col-md-6 mb-3">
+            <label for="surname" class="form-label">Surname</label>
+            <input [(ngModel)]="surname" type="text" name="surname" class="form-control fs-10" id="surname">
+        </div>
+        <!-- <div class="col-12">
+            <div class="col-6 mb-3 ">
+                <p class="form-check-label">Type</p>
+                <div class="d-flex w-100 flex-wrap">
+                    <div class="form-check col-12 col-md-6">
+                        <input class="form-check-input" type="radio" name="type" id="ownerRadio" value="owner" [(ngModel)]="type">
+                        <label class="form-check-label" for="ownerRadio">
+                          Owner
+                        </label>
+                    </div>  
+                    <div class="form-check col-12 col-md-6">
+                        <input class="form-check-input" type="radio" name="type" id="decoratorRadio" value="decorator" [(ngModel)]="type">
+                        <label class="form-check-label" for="decoratorRadio">
+                          Decorator
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+        <div class="col-12">
+            <div class="col-6 mb-3">
+                <p class="form-check-label">Sex</p>
+                <div class="d-flex">
+                    <div class="form-check col-6">
+                        <input class="form-check-input" type="radio" name="sex" id="MRadio" value="M" [(ngModel)]="sex">
+                        <label class="form-check-label" for="MRadio">
+                          M
+                        </label>
+                    </div> 
+                    <div class="form-check col-6">
+                        <input class="form-check-input" type="radio" name="sex" id="FRadio" value="F" [(ngModel)]="sex">
+                        <label class="form-check-label" for="FRadio">
+                          F
+                        </label>
+                    </div>         
+                </div>
+            </div>
+        </div>
+        <div class="mb-3 col-6">
+            <label for="address" class="form-label">Address</label>
+            <input [(ngModel)]="address" type="text" name="address" class="form-control fs-10" id="address">
+        </div>
+        <div class="mb-3 col-6">
+            <label for="contact_number" class="form-label">Contact number</label>
+            <input [(ngModel)]="contact_number" type="tel" name="contact_number" class="form-control fs-10" id="contact_number">
+        </div>
+        <div class="mb-3 col-12">
+            <label for="email" class="form-label">Email</label>
+            <input [(ngModel)]="email" type="text" name="email" class="form-control fs-10" id="email">
+        </div>
+        <div class="mb-3 col-12">
+            <label for="pfp" class="form-label">Pfp</label>
+            <input type="file" name="pfp" class="form-control fs-10 file-upload" id="pfp" accept=".png, .jpg, .jpeg" (change)="fileSelected($event)">
+        </div>
+        <div [ngStyle]="{'font-size': '1rem'}" class="alert alert-danger col-12" *ngIf="message_pfp != ''">
+            {{message_pfp}}
+        </div>
+        <div class="mb-3 col-12">
+            <label for="credit_card_number" class="form-label">Credit card number</label>
+            <input [(ngModel)]="credit_card_number" type="text" name="credit_card_number" class="form-control fs-10" id="credit_card_number">
+            <img class="m-3" [src]="getCreditCardImage()" alt="" style="height: auto; width: 10%;">
+        </div>
+        <div [ngStyle]="{'font-size': '1rem'}" class="alert alert-danger col-12" *ngIf="message_card != ''">
+            {{message_card}}
+        </div>
+        <div [ngStyle]="{'font-size': '1rem'}" class="alert alert-danger col-12" *ngIf="message != ''">
+            {{message}}
+        </div>
+        <div class="col-6">
+            <button (click)="register()" type="submit" class="btn btn-primary fs-4" [disabled]="!resolved">Register</button>
+        </div>
+        <div class="col-6">
+            <re-captcha (resolved)="captcha()" siteKey="6LcLmysqAAAAAEhnJr7tn3UlIyDRcGdUKSFsz-Yv">
+
+            </re-captcha>
+        </div>
+        <!-- <div class="col-6">
+            <img [src]="getCreditCardImage()" alt="" style="height: auto; width: 30%;">
+        </div> -->
+    </form>
+</div>

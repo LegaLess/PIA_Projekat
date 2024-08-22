@@ -1,0 +1,119 @@
+import { Component } from '@angular/core';
+import { UserService } from '../services/user.service';
+
+@Component({
+  selector: 'app-register',
+  templateUrl: './register.component.html',
+  styleUrls: ['./register.component.css']
+})
+export class RegisterComponent { 
+
+  username: string = ""
+  password: string = "" // TODO ekriptovati password
+  name: string = ""
+  surname: string = ""
+  type: string = "owner"
+  sex: string = ""
+  address: string = ""
+  contact_number: string = ""
+  email: string = ""
+  pfp: File = new File([], "") // TODO dodati default profilnu
+  credit_card_number: string = ""
+  message: string = ""
+  message_password: string = ""
+  message_card: string = ""
+  message_pfp: string = ""
+  resolved: boolean = false
+
+  constructor(private userS: UserService) { }
+
+  fileSelected(event: any){
+      if (event.target.files && event.target.files.length > 0) {
+      this.pfp = event.target.files[0];
+
+      const img = new Image();
+      img.src = window.URL.createObjectURL( this.pfp );
+    
+      img.onload = () => {
+
+        const width = img.naturalWidth
+        const height = img.naturalHeight;
+
+        window.URL.revokeObjectURL( img.src );
+
+        if( width < 100 || height < 100 || width > 300 || height > 300) {
+          this.message_pfp = "Dimensions of the image need to be between 100x100px and 300x300px"
+        } else {
+          this.message_pfp = ""
+        }
+      };
+      img.onerror = () => {
+        console.log('error')
+      }
+
+    }
+  }
+  getCreditCardImage(){
+    const diners = /^(300|301|302|303)[0-9]{12}|(36|38)[0-9]{13}$/g
+    const master = /^(51|52|53|54|55)[0-9]{14}$/g
+    const visa = /^(4539|4556|4916|4532|4929|4485|4716)[0-9]{12}$/g
+    if(diners.exec(this.credit_card_number)){
+      return "assets/CreditCards/diners.png"
+    } else if(master.exec(this.credit_card_number)) {
+      return "assets/CreditCards/mastercard.png"
+    } else if(visa.exec(this.credit_card_number)) {
+      return "assets/CreditCards/visa.jpg"
+    } else {
+      return ""
+    }
+  }
+
+  captcha(){
+    this.resolved = true
+  }
+
+  register(){
+    const pass_regex = /^(?!\d)(?!\W)(?=.*\W)(?=.*[A-Z])(?=(.*[a-z]){3,})(?=.*[0-9]).{6,10}$/g
+    if(pass_regex.exec(this.password) == null){
+      this.message_password = "Wrong password format"
+    } else {
+      this.message_password = ""
+    }
+    if(this.getCreditCardImage() == ""){
+      this.message_card = "Wrong credit card number format"
+    } else {
+      this.message_card = ""
+    }
+    if(this.username == "" || this.password == "" || this.name == "" || this.surname == "" || this.type == "" || this.sex == "" ||
+      this.address == "" || this.contact_number == "" || this.email == "" || this.credit_card_number == ""
+    ){
+      this.message = "You need to fill in all fields (only profile picture is optional)"
+    } else {
+      this.message = ""
+    }
+    if(this.message != "" || this.message_password != "" || this.message_card != "" || this.message_pfp != "") return
+
+    const fd = new FormData()
+    fd.append('username', this.username)
+    fd.append('password', this.password)
+    fd.append('name', this.name)
+    fd.append('surname', this.surname)
+    fd.append('type', this.type)
+    fd.append('sex', this.sex)
+    fd.append('address', this.address)
+    fd.append('contact_number', this.contact_number)
+    fd.append('email', this.email)
+    fd.append('pfp_path', "Data/Profile\ images/" + this.username + this.pfp.name.slice(this.name.length-4))
+    let imageFormData = new FormData()
+    imageFormData.append('image', this.pfp, this.username + this.pfp.name.slice(this.name.length-4))
+    fd.append('credit_card_number', this.credit_card_number)
+    
+    this.userS.register(fd).subscribe(res => {
+      console.log(res)
+    })
+
+    this.userS.pfpUpload(imageFormData).subscribe(res => {
+      console.log(res)
+    })
+  }
+}
