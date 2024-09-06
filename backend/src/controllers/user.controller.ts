@@ -1,6 +1,7 @@
 import express from 'express'
 import UserM from '../models/user'
 import RegPendingM from '../models/pending_registration'
+import user from '../models/user'
 
 export class UserController{
     login = (req: express.Request, res: express.Response)=>{
@@ -37,6 +38,94 @@ export class UserController{
     }
 
     profileImageUpload = (req: express.Request, res: express.Response) => {
-        console.log('uspesno')
+        res.json("uspesno")
+    }
+
+    changeName = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username
+        let nameT = req.body.name
+
+        UserM.updateOne({username: usernameT}, {name: nameT}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err)
+        })
+    }
+
+    changeSurname = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username
+        let surnameT = req.body.surname
+
+        UserM.updateOne({username: usernameT}, {surname: surnameT}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err)
+        })
+    }
+    
+    changeAddress = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username
+        let addressT = req.body.address
+
+        UserM.updateOne({username: usernameT}, {address: addressT}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err)
+        })
+    }
+
+    changeEmail = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username
+        let emailT = req.body.email
+
+        UserM.updateOne({username: usernameT}, {email: emailT}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err)
+        })
+    }
+
+    changeContact = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username
+        let contactT = req.body.contact_number
+
+        UserM.updateOne({username: usernameT}, {contact_number: contactT}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err)
+        })
+    }
+
+    changeCreditCard = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username
+        let ccn = req.body.credit_card_number
+
+        UserM.updateOne({username: usernameT}, {credit_card_number: ccn}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err)
+        })
+    }
+
+    changePfpPath = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username;
+        let pfp_pathT = req.body.pfp_path;
+
+        UserM.updateOne({username: usernameT}, {pfp_path: pfp_pathT}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err)
+        })
+    }
+
+    changePassword = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username;
+        let passwordT = req.body.new_pass
+        console.log(usernameT, passwordT)
+        UserM.updateOne({username: usernameT}, {password: passwordT}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err)
+        })
     }
 }

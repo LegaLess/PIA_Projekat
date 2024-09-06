@@ -14,6 +14,7 @@ import { LayoutRLComponent } from './layout-rl/layout-rl.component';
 import { HeadComponent } from './head/head.component';
 import { RecaptchaFormsModule, RecaptchaModule } from 'ng-recaptcha';
 import { ProfileComponent } from './profile/profile.component';
+import { ChangePassComponent } from './change-pass/change-pass.component';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,8 @@ import { ProfileComponent } from './profile/profile.component';
     FooterComponent,
     LayoutRLComponent,
     HeadComponent,
-    ProfileComponent
+    ProfileComponent,
+    ChangePassComponent
   ],
   imports: [
     BrowserModule,

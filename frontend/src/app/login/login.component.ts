@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { UserService } from '../services/user.service';
 import { Router } from '@angular/router';
+import CryptoES from 'crypto-es';
+
 
 @Component({
   selector: 'app-login',
@@ -16,10 +18,10 @@ export class LoginComponent {
   constructor(private userServis: UserService, private router: Router) { }
 
   login(){
-    console.log(this.username, this.password)
     if(this.username == "" || this.password == ""){
       this.message = "You need to enter both username and password!"
     } else {
+      this.password = CryptoES.SHA256(this.password).toString()
       this.userServis.login(this.username, this.password).subscribe(usr => {
         if(usr){
           localStorage.setItem("logged", JSON.stringify(usr))

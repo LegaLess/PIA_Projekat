@@ -6,6 +6,7 @@ import { DecoratorComponent } from './decorator/decorator.component';
 import { RegisterComponent } from './register/register.component';
 import { LayoutRLComponent } from './layout-rl/layout-rl.component';
 import { ProfileComponent } from './profile/profile.component';
+import { ChangePassComponent } from './change-pass/change-pass.component';
 
 const routes: Routes = [{
   path: '',
@@ -15,7 +16,8 @@ const routes: Routes = [{
     {path:"owner", component: OwnerComponent},
     {path:"decorator", component: DecoratorComponent},
     {path:"register", component: RegisterComponent},
-    {path:"profile", component: ProfileComponent}
+    {path:"profile", component: ProfileComponent},
+    {path:"change_pass", component: ChangePassComponent}
     ]
   }
 ];

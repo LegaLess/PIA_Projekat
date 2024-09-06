@@ -26,4 +26,36 @@ userRouter.route("/pfpUpload").post(upload.single('image'),
     (req,res)=>new UserController().profileImageUpload(req,res)
 )
 
+userRouter.route("/changeName").post(
+    (req,res)=>new UserController().changeName(req,res)
+)
+
+userRouter.route("/changeSurname").post(
+    (req,res)=>new UserController().changeSurname(req,res)
+)
+
+userRouter.route("/changeAddress").post(
+    (req,res)=>new UserController().changeAddress(req,res)
+)
+
+userRouter.route("/changeEmail").post(
+    (req,res)=>new UserController().changeEmail(req,res)
+)
+
+userRouter.route("/changeContactNumber").post(
+    (req,res)=>new UserController().changeContact(req,res)
+)
+
+userRouter.route("/changeCCN").post(
+    (req,res)=>new UserController().changeCreditCard(req,res)
+)
+
+userRouter.route("/changePfp_path").post(
+    (req,res)=>new UserController().changePfpPath(req,res)
+)
+
+userRouter.route("/changePassword").post(
+    (req,res)=>new UserController().changePassword(req,res)
+)
+
 export default userRouter;
