@@ -15,6 +15,10 @@ import { HeadComponent } from './head/head.component';
 import { RecaptchaFormsModule, RecaptchaModule } from 'ng-recaptcha';
 import { ProfileComponent } from './profile/profile.component';
 import { ChangePassComponent } from './change-pass/change-pass.component';
+import { FirmsComponent } from './firms/firms.component';
+import { StarRatingModule } from 'angular-star-rating';
+import { DetailedFirmComponent } from './detailed-firm/detailed-firm.component'
+import { GoogleMap, GoogleMapsModule } from '@angular/google-maps';
 
 @NgModule({
   declarations: [
@@ -28,7 +32,9 @@ import { ChangePassComponent } from './change-pass/change-pass.component';
     LayoutRLComponent,
     HeadComponent,
     ProfileComponent,
-    ChangePassComponent
+    ChangePassComponent,
+    FirmsComponent,
+    DetailedFirmComponent
   ],
   imports: [
     BrowserModule,
@@ -36,7 +42,9 @@ import { ChangePassComponent } from './change-pass/change-pass.component';
     HttpClientModule,
     FormsModule,
     RecaptchaModule,
-    RecaptchaFormsModule
+    RecaptchaFormsModule,
+    StarRatingModule.forRoot(),
+    GoogleMapsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -3,6 +3,7 @@ import cors from 'cors'
 import mongoose from 'mongoose'
 import userRouter from './routers/user.router';
 import path from 'path';
+import firmRouter from './routers/firm.router';
 
 const app = express();
 
@@ -18,6 +19,7 @@ conn.once('open', ()=>{
 
 const router = express.Router()
 router.use('/user', userRouter)
+router.use('/firm', firmRouter)
 
 app.use("/" ,router)
 app.listen(4000, () => console.log(`Express server running on port 4000`));

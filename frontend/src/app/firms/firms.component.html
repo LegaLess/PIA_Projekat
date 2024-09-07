@@ -1,0 +1,52 @@
+<div class="d-flex flex-column col-md-5 mx-auto mt-5">
+    <div class="d-flex col-md-12 mb-3">
+        <div class="col-md-6">
+            <input placeholder="Search by name..." type="search" [(ngModel)]="search_name">
+            <button (click)="search('name')" class="btn btn-primary ms-2">Search</button>
+        </div>
+        <div class="col-md-6">
+            <input placeholder="Search by adress..." type="search" [(ngModel)]="search_address">
+            <button (click)="search('address')" class="btn btn-primary ms-2">Search</button>
+        </div>
+    </div>
+    <table class="table table-info table-striped table-bordered">
+        <thead>
+            <tr>
+            <th scope="col" class="text-center">#</th>
+            <th scope="col" class="text-center" (click)="sortByName()" style="cursor: pointer;">Name</th>
+            <th scope="col" class="text-center" (click)="sortByAddress()" style="cursor: pointer;">Address</th>
+            <th scope="col" class="text-center">Employed</th>
+            <th scope="col" class="text-center">Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let firm of firms; let ind = index" class="text-center">
+                <th scope="row">{{ind+1}}</th>
+                <td>
+                    {{firm.name}}
+                    <br>
+                    <!-- preventDefault disables default behaviour of href but link is still clickable -->
+                    <a href="#" routerLink="detailed-firm" (click)="switchToDetailed(firm); $event.preventDefault()">Details</a> 
+                </td>
+                <td>{{firm.address}}</td>
+                <td>
+                    <ul>
+                        <li *ngFor="let employee of firm.employed">
+                            {{employee}} <!-- Don't show username but name and surname! -->
+                        </li>
+                    </ul>
+                </td>
+                <td>
+                    <star-rating 
+                    labelText="{{firm.rating}}"
+                    [getHalfStarVisible]="halfStar"
+                    [rating]="firm.rating"
+                    [readOnly]="true"
+                    [showHalfStars]="true"
+                    >
+                    </star-rating>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

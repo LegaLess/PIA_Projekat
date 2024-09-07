@@ -6,21 +6,36 @@
             <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse" id="navbarItems">
-            <ul class="navbar-nav ">
+            <ul class="navbar-nav" *ngIf="!logged_bool">
               <li class="nav-item">
-                <a class="nav-link active" routerLink="profile">Profile</a>
+                <a class="nav-link" [ngClass]="{ active: isActive('firms')}" routerLink="firms">Starting page</a>
+              </li>
+            </ul>
+            <ul class="navbar-nav" *ngIf="logged_bool">
+              <li class="nav-item">
+                <a class="nav-link" [ngClass]="{ active: isActive('profile')}" routerLink="profile">Profile</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" routerLink="profile">Firms</a> <!-- TODO promeniti link -->
+                <a class="nav-link" [ngClass]="{ active: isActive('firms')}" routerLink="firms">Firms</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" routerLink="profile">Appointments</a> <!-- TODO promeniti link -->
+                <a class="nav-link" [ngClass]="{ active: isActive('...')}" routerLink="profile">Appointments</a> <!-- TODO promeniti link -->
               </li>
               <li class="nav-item">
-                <a class="nav-link" routerLink="profile">Maintenance</a> <!-- TODO promeniti link -->
+                <a class="nav-link" [ngClass]="{ active: isActive('...')}" routerLink="profile">Maintenance</a> <!-- TODO promeniti link -->
               </li>
               <li class="nav-item">
-                <a class="nav-link" routerLink="change_pass">Change password</a> <!-- TODO promeniti link -->
+                <a class="nav-link" [ngClass]="{ active: isActive('...')}" routerLink="change_pass">Change password</a> <!-- TODO promeniti link -->
+              </li>
+            </ul>
+            <ul class="navbar-nav ms-auto" *ngIf="logged_bool">
+              <li class="nav-item">
+                <button type="button" class="btn btn-secondary" (click)="logout()">Log out</button>
+              </li>
+            </ul>
+            <ul class="navbar-nav ms-auto" *ngIf="!logged_bool">
+              <li class="nav-item">
+                <button type="button" class="btn btn-secondary" (click)="login()">Log in</button>
               </li>
             </ul>
           </div>
