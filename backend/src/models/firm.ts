@@ -5,7 +5,10 @@ const firmSchema = new mongoose.Schema(
         name: String,
         address: String,
         employed: Array,
-        rating: Number
+        rating: Number,
+        services: Array,
+        phone_number: String,
+        comments: Array
     },
     {
         versionKey:false  

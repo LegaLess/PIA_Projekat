@@ -9,7 +9,7 @@ export class FirmService {
 
   constructor(private http: HttpClient) { }
 
-  getAllSearch(searchT: string, byT: string){
-    return this.http.get<Firm[]>("http://localhost:4000/firm/getAllSearch", {params: {search: searchT, by: byT}})
+  getAllSearch(searchN: string, searchA: string){
+    return this.http.get<Firm[]>("http://localhost:4000/firm/getAllSearch", {params: {searchName: searchN, searchAddress: searchA}})
   }
 }

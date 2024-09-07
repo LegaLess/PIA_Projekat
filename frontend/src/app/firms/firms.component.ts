@@ -20,9 +20,11 @@ export class FirmsComponent {
 
   ngOnInit(){
     this.firms = []
-    this.serviceF.getAllSearch('', 'name').subscribe(data => {
+    this.serviceF.getAllSearch('', '').subscribe(data => {
       if(data) {
         this.firms = data
+        console.log(this.firms);
+        
       }
     })
   }
@@ -36,8 +38,8 @@ export class FirmsComponent {
     this.router.navigate(["detailed-firm"])
   }
 
-  search(by:string){
-    this.serviceF.getAllSearch(by == 'name' ? this.search_name : this.search_address, by).subscribe(data => {
+  search(){
+    this.serviceF.getAllSearch(this.search_name, this.search_address).subscribe(data => {
       if(data) this.firms = data
     })
   }

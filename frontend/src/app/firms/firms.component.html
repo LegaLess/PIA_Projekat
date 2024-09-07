@@ -2,13 +2,15 @@
     <div class="d-flex col-md-12 mb-3">
         <div class="col-md-6">
             <input placeholder="Search by name..." type="search" [(ngModel)]="search_name">
-            <button (click)="search('name')" class="btn btn-primary ms-2">Search</button>
-        </div>
-        <div class="col-md-6">
-            <input placeholder="Search by adress..." type="search" [(ngModel)]="search_address">
-            <button (click)="search('address')" class="btn btn-primary ms-2">Search</button>
         </div>
     </div>
+    <div class="d-flex col-md-12 mb-3">
+        <div class="col-md-6">
+            <input placeholder="Search by adress..." type="search" [(ngModel)]="search_address">
+            <button (click)="search()" class="btn btn-primary ms-2">Search</button>
+        </div>
+    </div>
+
     <table class="table table-info table-striped table-bordered">
         <thead>
             <tr>
