@@ -1,0 +1,159 @@
+<div id="main" class="mt-5 rounded d-flex flex-column col-10 col-md-6 justify-content-center align-items-start mx-auto fs-5"
+    style="background-color: rgba(13,202,240,0.8);" *ngIf="step==0">
+    <div class="mb-3 ms-3 mt-3">
+        <span class="me-3">Name: {{firm.name}}</span>
+    </div>
+    <div class="mb-3 ms-3">
+        <span class="me-3">Address: {{firm.address}}</span>
+    </div>
+    <div class="mb-3 ms-3">
+        <span class="me-3">Employed: </span>
+        <ul>
+            <li *ngFor="let employee of firm.employed">{{employee}}</li>
+        </ul>
+    </div>
+    <div class="d-flex mb-3 ms-3">
+        <div class="col-6">Rating: </div>
+        <div class="col-6 mt-1">
+            <star-rating 
+                labelText="{{firm.rating}}"
+                labelPosition="right"
+                [getHalfStarVisible]="halfStar"
+                [rating]="firm.rating"
+                [readOnly]="true"
+                [showHalfStars]="true"
+                >
+            </star-rating>
+        </div>
+    </div>
+    <div class="mb-3 ms-3">
+        <span class="me-3">Services: </span>
+        <ul>
+            <li *ngFor="let service of firm.services">
+                <span class="me-3">{{service.service}}</span>
+                <span class="me-3">{{service.price}}</span>
+            </li>
+        </ul>
+    </div>
+    <div class="mb-3 ms-3">
+        <span class="me-3">Phone Number: {{firm.phone_number}}</span>
+    </div>
+    <div class="mb-3 ms-3">
+        <span class="me-3">Comments: </span>
+        <ul>
+            <li *ngFor="let comment of firm.comments">{{comment}}</li>
+        </ul>
+    </div>
+
+    <div #mapT id="map" class="mb-3 mx-auto"></div>
+
+    <div class="mb-3 ms-3 mt-3">
+        <button class="btn btn-primary" (click)="schedule()">Schedule a Job</button>
+    </div>
+</div>
+
+<div class="mt-5 rounded d-flex flex-column col-10 col-md-6 justify-content-center align-items-start mx-auto fs-5" *ngIf="step == 1"
+    style="background-color: rgba(13,202,240,0.8);">
+    <div class="mb-3 ms-3 mt-3 col-12 d-flex">
+        <label for="datetime" class="me-3">Job date: </label>
+        <input id="datetime" type="date" [(ngModel)]="job_date" (change)="dateChange()">
+        <input id="datetime" type="time" [(ngModel)]="job_time" (change)="timeChange()">
+    </div>
+    <div class="mb-3 ms-3">
+        <label for="garden_size" class="me-3">Garden area size: </label>
+        
+        <input id="garden_size" type="number" [(ngModel)]="garden_size">
+    </div>
+    <div class="mb-3 ms-3">
+        <label for="private" class="me-3">Private </label>
+        <input id="private" value="private" name="type" type="radio" [(ngModel)]="garden_type">
+        <label for="restaurant" class="me-3 ms-5">Restaurant </label>
+        <input id="restaurant" value="restaurant" name="type" type="radio" [(ngModel)]="garden_type">
+    </div>
+    <div class="alert alert-danger m-2" role="alert" *ngIf="message != ''">
+        {{message}}
+    </div>
+    <div class="col-12 d-flex">
+        <button class="btn btn-primary m-2" (click)="back()">Back</button>
+        <button class="btn btn-primary ms-auto m-2" (click)="next()">Next</button>
+    </div>
+</div>
+
+<div class="mt-5 rounded d-flex flex-column col-10 col-md-6 justify-content-center align-items-start mx-auto fs-5" *ngIf="step == 2 && garden_type == 'private'"
+    style="background-color: rgba(13,202,240,0.8);">
+    <div class="mt-3 mb-3 ms-3">
+        <label for="pool_size" class="me-3">Pool area size: </label>
+        <input id="pool_size" type="number" [(ngModel)]="pool_size">
+    </div>
+    <div class="mb-3 ms-3">
+        <label for="greenery_size" class="me-3">Greenery area size: </label>
+        <input id="greenery_size" type="number" [(ngModel)]="greenery_size">
+    </div>
+    <div class="mb-3 ms-3">
+        <label for="tables_and_chairs_size" class="me-3">Tables and chairs area size: </label>
+        <input id="tables_and_chairs_size" type="number" [(ngModel)]="tac_size">
+    </div>
+    <div class="mb-3 ms-3">
+        <p class="d-flex" *ngFor="let service of firm.services; let ind = index">
+            <label class="me-3" for="{{service.service}}">{{service.service}}</label>
+            <input id="{{service.service}}" type="checkbox" name="{{service.service}}" [(ngModel)]="services_bool[ind]">
+        </p>
+    </div>
+    <div class="mb-3 ms-3">
+        <label class="me-2" for="details">Additional details: </label>
+        <textarea class="mt_auto" name="details" [(ngModel)]="details"></textarea>
+    </div>
+    <div class="alert alert-danger m-2" role="alert" *ngIf="message != ''">
+        {{message}}
+    </div>
+
+    <!-- <canvas #canvas id="canvas" class="mx-auto" height="400" width="800" ></canvas> -->
+    <app-canvas class="d-flex flex-column mx-auto"></app-canvas>
+
+    <div class="col-12 d-flex">
+        <button class="btn btn-primary m-2" (click)="back()">Back</button>
+        <button class="btn btn-primary ms-auto m-2" (click)="next()">Next</button>
+    </div>
+</div>
+
+<div class="mt-5 rounded d-flex flex-column col-10 col-md-6 justify-content-center align-items-start mx-auto fs-5" *ngIf="step == 2 && garden_type == 'restaurant'"
+    style="background-color: rgba(13,202,240,0.8);">
+    <div class="mb-3 ms-3 mt-2">
+        <label for="fountain_size" class="me-3">Fountain area size: </label>
+        <input id="fountain_size" type="" [(ngModel)]="fountain_size">
+    </div>
+    <div class="mb-3 ms-3">
+        <label for="greenery_size" class="me-3">Greenery area size: </label>
+        <input id="greenery_size" type="number" [(ngModel)]="greenery_size">
+    </div>
+    <div class="mb-3 ms-3">
+        <label for="n_tables" class="me-3">Number of tables: </label>
+        <input id="n_tables" type="number" [(ngModel)]="n_tables">
+    </div>
+    <div class="mb-3 ms-3">
+        <label for="n_chairs" class="me-3">Number of chairs: </label>
+        <input id="n_chairs" type="number" [(ngModel)]="n_chairs">
+    </div>
+    <div class="mb-3 ms-3">
+        <p class="d-flex" *ngFor="let service of firm.services; let ind = index">
+            <label class="me-3" for="{{service.service}}">{{service.service}}</label>
+            <input id="{{service.service}}" type="checkbox" name="{{service.service}}" [(ngModel)]="services_bool[ind]">
+        </p>
+    </div>
+    <div class="mb-3 ms-3">
+        <label class="me-2" for="details">Additional details: </label>
+        <textarea class="mt_auto" name="details" [(ngModel)]="details"></textarea>
+    </div>
+    <div class="alert alert-danger m-2" role="alert" *ngIf="message != ''">
+        {{message}}
+    </div>
+    <div class="col-12 d-flex">
+        <button class="btn btn-primary m-2" (click)="back()">Back</button>
+        <button class="btn btn-primary ms-auto m-2" (click)="next()">Next</button>
+    </div>
+</div>
+<div class="mt-5 rounded d-flex flex-column col-12 col-md-12 justify-content-center mx-auto my-auto fs-5" *ngIf="step == 3 && show_success">
+    <div class="alert alert-success m-2" role="alert">
+        New job succesfully added. Redirecting ...
+    </div>
+</div>

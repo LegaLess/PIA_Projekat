@@ -19,6 +19,8 @@ import { FirmsComponent } from './firms/firms.component';
 import { StarRatingModule } from 'angular-star-rating';
 import { DetailedFirmComponent } from './detailed-firm/detailed-firm.component'
 import { GoogleMap, GoogleMapsModule } from '@angular/google-maps';
+import { CanvasComponent } from './canvas/canvas.component';
+
 
 @NgModule({
   declarations: [
@@ -34,7 +36,8 @@ import { GoogleMap, GoogleMapsModule } from '@angular/google-maps';
     ProfileComponent,
     ChangePassComponent,
     FirmsComponent,
-    DetailedFirmComponent
+    DetailedFirmComponent,
+    CanvasComponent
   ],
   imports: [
     BrowserModule,

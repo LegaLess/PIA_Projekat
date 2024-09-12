@@ -6,8 +6,10 @@
 - [X] Dodati pretragu po vise parametara za firmu
 - [ ] Zavrsiti stranicu neregistrovanog korisnika
 - [ ] Canvas
-- [ ] Steps forma
+- [X] Steps forma
 - [ ] Zavrsiti vlasnikovu stranicu
+- [ ] Implementirati JSON fajl za canvas i cuvati ga na back-u
+
 
 
 

@@ -4,6 +4,8 @@ import mongoose from 'mongoose'
 import userRouter from './routers/user.router';
 import path from 'path';
 import firmRouter from './routers/firm.router';
+import jobPRouter from './routers/job_private.router';
+import jobRRouter from './routers/job_restaurant.router';
 
 const app = express();
 
@@ -20,6 +22,10 @@ conn.once('open', ()=>{
 const router = express.Router()
 router.use('/user', userRouter)
 router.use('/firm', firmRouter)
+router.use('/job-private', jobPRouter)
+router.use('/job-restaurant', jobRRouter)
+
+
 
 app.use("/" ,router)
 app.listen(4000, () => console.log(`Express server running on port 4000`));

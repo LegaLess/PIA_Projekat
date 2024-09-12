@@ -1,0 +1,9 @@
+<div class="d-flex flex-row col-12 justify-content-center">
+    <button class="btn btn-primary me-3" (click)="selectShape('pool')">Pool</button>
+    <button class="btn btn-primary me-3" (click)="selectShape('table')">Table</button>
+    <button class="btn btn-primary me-3" (click)="selectShape('green')">Greenery</button>
+    <button class="btn btn-primary me-3" (click)="selectShape('chair')">Chair</button>
+
+    <button class="btn btn-primary me-3 ms-auto" (click)="clear()">Clear</button>
+</div>
+<canvas #canvas class="mt-3" id="canvas" height="400" width="800" ></canvas>

@@ -4,6 +4,7 @@ const firmSchema = new mongoose.Schema(
     {   
         name: String,
         address: String,
+        location: Object,
         employed: Array,
         rating: Number,
         services: Array,
