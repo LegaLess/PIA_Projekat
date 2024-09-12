@@ -1,0 +1,41 @@
+[
+    {
+      "username": "pera",
+      "password": "pera123",
+      "name": "Pera",
+      "surname": "Peric",
+      "type": "Owner",
+      "sex": "M",
+      "address": "Vojvode Pere 306",
+      "contact_number": "061555333",
+      "email": "peraperic@gmail.com",
+      "pfp_path": "/Data/pera.jpg",
+      "credit_card_number": "4111111111111111"
+    },
+    {
+      "username": "mika",
+      "password": "mika123",
+      "name": "Mika",
+      "surname": "Mikic",
+      "type": "Decorator",
+      "sex": "F",
+      "address": "Mikinih vladara 16",
+      "contact_number": "06011112222",
+      "email": "mikamikic@gmail.com",
+      "pfp_path": "/Data/pera.jpg",
+      "credit_card_number": "5555555555554444"
+    },
+    {
+      "username": "zika",
+      "password": "zika123",
+      "name": "Zika",
+      "surname": "Zikic",
+      "type": "Admin",
+      "sex": "M",
+      "address": "Zikina ulica 23",
+      "contact_number": "065333222",
+      "email": "zikazikic@gmail.com",
+      "pfp_path": "Data/zika.jpg",
+      "credit_card_number": "378282246310005"
+    }
+  ]

@@ -1,0 +1,17 @@
+[
+    {
+        "schedule_date": "2024-09-5 19:00:00",
+        "job_date": "2024-09-12 08:00:00",
+        "garden_size": 250,
+        "fountain_size": 50,
+        "greenery_size": 100,
+        "tables": 5,
+        "chairs": 20,
+        "details": "Could you provide a detailed quote for designing and installing a new garden layout, including plant selection, irrigation, and maintenance services?",
+        "services": "artificial grass placing,installing a fountain",
+        "finished": false,
+        "rating": -1
+        
+    }
+    
+]

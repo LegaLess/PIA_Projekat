@@ -1,9 +1,16 @@
 /*
+
 !/.gitignore
+!/DB
+
 !/backend
 /backend/*
 !/backend/src
+!/backend/Data
+!/backend/package.json
+
 
 !/frontend
 /frontend/*
 !/frontend/src
+!/frontend/package.json

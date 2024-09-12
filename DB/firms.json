@@ -1,0 +1,66 @@
+[
+    {
+        "name": "Firma1",
+        "address": "Adresa firme 1",
+        "employed": [
+            "mika",
+            "zika",
+            "laza"
+        ],
+        "rating": 4.5,
+        "services": [
+            {
+                "service": "artificial grass placing",
+                "price": 30
+            },
+            {
+                "service": "installing a fountain",
+                "price": 500
+            },
+            {
+                "service": "pool design and installation",
+                "price": 2000
+            }
+        ],
+        "phone_number": 2376472478,
+        "comments": [
+            "Reliable and efficient service. Our green area has never looked better!",
+            "They installed a stunning pool, but there were delays during construction."
+        ]
+
+    },
+    {
+        "name": "Firma2",
+        "address": "Adresa firme 2",
+        "employed": [
+            "mika"
+        ],
+        "rating": 3,
+        "services": [
+            {
+                "service": "Pathway and patio installation",
+                "price": 600
+            },
+            {
+                "service": "Stone and concrete work",
+                "price": 100
+            },
+            {
+                "service": "Lawn installation and maintenance",
+                "price": 3000
+            },
+            {
+                "service": "Tree and shrub planting",
+                "price": 700
+            }
+
+        ],
+        "phone_number": 86485963,
+        "comments": [
+            "Our lawn looks great, but they missed a few spots during the last visit.",
+            "Reliable service, but communication could be better. Had to follow up a few times.",
+            "Great seasonal service, though a bit pricey for what they offer."
+        ]
+
+    }
+]

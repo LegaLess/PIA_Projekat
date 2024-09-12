@@ -1,0 +1,16 @@
+[
+    {
+        "schedule_date": "2024-08-5 09:00:00",
+        "job_date": "2024-09-15 10:00:00",
+        "garden_size": 250,
+        "pool_size": 120,
+        "greenery_size": 100,
+        "tables_and_chairs_size": 30,
+        "details": "Can you schedule a consultation to discuss options for upgrading our existing garden with new features like a fountain and custom lighting?",
+        "services": "artificial grass placing,pool design and installation",
+        "finished": false,
+        "rating": -1
+        
+    }
+    
+]
