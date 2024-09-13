@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { UserService } from '../services/user.service';
+import CryptoES from 'crypto-es'
 
 @Component({
   selector: 'app-register',
@@ -17,7 +18,7 @@ export class RegisterComponent {
   address: string = ""
   contact_number: string = ""
   email: string = ""
-  pfp: File = new File([], "") // TODO dodati default profilnu
+  pfp: File | null = null // TODO dodati default profilnu
   credit_card_number: string = ""
   message: string = ""
   message_password: string = ""
@@ -32,7 +33,7 @@ export class RegisterComponent {
       this.pfp = event.target.files[0];
 
       const img = new Image();
-      img.src = window.URL.createObjectURL( this.pfp );
+      if(this.pfp) img.src = window.URL.createObjectURL( this.pfp );
     
       img.onload = () => {
 
@@ -95,7 +96,7 @@ export class RegisterComponent {
 
     const fd = new FormData()
     fd.append('username', this.username)
-    fd.append('password', this.password)
+    fd.append('password', CryptoES.SHA256(this.password).toString())
     fd.append('name', this.name)
     fd.append('surname', this.surname)
     fd.append('type', this.type)
@@ -103,17 +104,22 @@ export class RegisterComponent {
     fd.append('address', this.address)
     fd.append('contact_number', this.contact_number)
     fd.append('email', this.email)
-    fd.append('pfp_path', "Data/Profile\ images/" + this.username + this.pfp.name.slice(this.name.length-4))
-    let imageFormData = new FormData()
-    imageFormData.append('image', this.pfp, this.username + this.pfp.name.slice(this.name.length-4))
     fd.append('credit_card_number', this.credit_card_number)
-    
+
+    if(this.pfp) {
+      fd.append('pfp_path', this.username + this.pfp.name.slice(this.name.length-4))
+      
+      let imageFormData = new FormData()
+      imageFormData.append('image', this.pfp, this.username + this.pfp.name.slice(this.name.length-4))
+      
+      this.userS.pfpUpload(imageFormData).subscribe(res => {
+        console.log(res)
+      })
+    }
+    else fd.append('pfp_path', "default.jpg")
     this.userS.register(fd).subscribe(res => {
       console.log(res)
     })
 
-    this.userS.pfpUpload(imageFormData).subscribe(res => {
-      console.log(res)
-    })
   }
 }
