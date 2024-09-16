@@ -9,6 +9,7 @@ import { ProfileComponent } from './profile/profile.component';
 import { ChangePassComponent } from './change-pass/change-pass.component';
 import { FirmsComponent } from './firms/firms.component';
 import { DetailedFirmComponent } from './detailed-firm/detailed-firm.component';
+import { AppointmentsComponent } from './appointments/appointments.component';
 
 const routes: Routes = [{
   path: '',
@@ -21,7 +22,8 @@ const routes: Routes = [{
     {path:"profile", component: ProfileComponent},
     {path:"change_pass", component: ChangePassComponent},
     {path:"firms", component: FirmsComponent},
-    {path:"detailed-firm", component: DetailedFirmComponent}
+    {path:"detailed-firm", component: DetailedFirmComponent},
+    {path:"appointments", component: AppointmentsComponent}
     ]
   }
 ];

@@ -107,13 +107,14 @@
         {{message}}
     </div>
 
-    <!-- <canvas #canvas id="canvas" class="mx-auto" height="400" width="800" ></canvas> -->
     <app-canvas class="d-flex flex-column mx-auto"></app-canvas>
 
     <div class="col-12 d-flex">
         <button class="btn btn-primary m-2" (click)="back()">Back</button>
         <button class="btn btn-primary ms-auto m-2" (click)="next()">Next</button>
     </div>
+
+
 </div>
 
 <div class="mt-5 rounded d-flex flex-column col-10 col-md-6 justify-content-center align-items-start mx-auto fs-5" *ngIf="step == 2 && garden_type == 'restaurant'"
@@ -147,6 +148,9 @@
     <div class="alert alert-danger m-2" role="alert" *ngIf="message != ''">
         {{message}}
     </div>
+
+    <app-canvas class="d-flex flex-column mx-auto"></app-canvas>
+
     <div class="col-12 d-flex">
         <button class="btn btn-primary m-2" (click)="back()">Back</button>
         <button class="btn btn-primary ms-auto m-2" (click)="next()">Next</button>

@@ -20,6 +20,7 @@ import { StarRatingModule } from 'angular-star-rating';
 import { DetailedFirmComponent } from './detailed-firm/detailed-firm.component'
 import { GoogleMap, GoogleMapsModule } from '@angular/google-maps';
 import { CanvasComponent } from './canvas/canvas.component';
+import { AppointmentsComponent } from './appointments/appointments.component';
 
 
 @NgModule({
@@ -37,7 +38,8 @@ import { CanvasComponent } from './canvas/canvas.component';
     ChangePassComponent,
     FirmsComponent,
     DetailedFirmComponent,
-    CanvasComponent
+    CanvasComponent,
+    AppointmentsComponent
   ],
   imports: [
     BrowserModule,

@@ -1,7 +1,10 @@
 import mongoose from 'mongoose'
 
 const jobRestaurantSchema = new mongoose.Schema(
-    {   
+    {  
+        idJR: Number,
+        firm: String,
+        requested: String,
         schedule_date: String,
         job_date: String,
         garden_size: Number,
@@ -10,6 +13,7 @@ const jobRestaurantSchema = new mongoose.Schema(
         tables: Number,
         chairs: Number,
         details: String,
+        comment: String,
         services: String,
         finished: Boolean,
         rating: Number,

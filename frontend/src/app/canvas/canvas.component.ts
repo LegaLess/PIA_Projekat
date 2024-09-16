@@ -2,6 +2,8 @@ import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 
 abstract class Shape {
 
+  type: string = ""
+
   constructor(protected x: number, protected y: number) { }
 
   abstract draw(context: CanvasRenderingContext2D): void
@@ -11,6 +13,14 @@ abstract class Shape {
   changePos(x: number, y: number){
     this.x = x
     this.y = y
+  }
+
+  setType(type: string){
+    this.type = type
+  }
+
+  getType(){
+    return this.type
   }
 
 }
@@ -73,6 +83,9 @@ export class CanvasComponent implements AfterViewInit {
   canvasElem!: HTMLCanvasElement
   canvasContext!: CanvasRenderingContext2D
   selectedShape: Shape | null = null
+  lookJSON: File | null = null
+  look: any[] = []
+  garden: Shape[] = []
 
 
   ngAfterViewInit(){
@@ -92,7 +105,9 @@ export class CanvasComponent implements AfterViewInit {
       
       if(this.selectedShape && context) {
         this.selectedShape.changePosCenter(x, y)
+        this.garden.push(JSON.parse(JSON.stringify(this.selectedShape))) // Deep clone
         this.selectedShape.draw(context)
+        localStorage.setItem("garden", JSON.stringify(this.garden))
       }
       
     })
@@ -103,21 +118,81 @@ export class CanvasComponent implements AfterViewInit {
     switch(shape){
       case "table":
         this.selectedShape = new Circle(0, 0, 15, "sienna")
+        this.selectedShape.setType("table")
         break
       case "pool":
         this.selectedShape = new Rectangle(0, 0, 500, 150, "blue")
+        this.selectedShape.setType("pool")
         break
         case "chair":
         this.selectedShape = new Rectangle(0, 0, 40, 60, "grey")
+        this.selectedShape.setType("chair")
         break
       case "green":
         this.selectedShape = new Rectangle(0, 0, 40, 40, "green")
+        this.selectedShape.setType("green")
         break
     }
   }
 
   clear(){
     this.canvasContext.clearRect(0, 0, this.canvasElem.width, this.canvasElem.height);
+    this.garden = []
+  }
+
+  fileSelected(event: any){
+    if (event.target.files && event.target.files.length > 0) {
+      this.lookJSON = event.target.files[0];
+
+      const fileReader = new FileReader();
+
+      fileReader.onload = (loaded: any) => {
+        let text = loaded.target.result
+        this.look =  JSON.parse(text)
+        console.log(this.look);
+        
+      }
+
+      if(this.lookJSON) fileReader.readAsText(this.lookJSON, "UTF-8")
+
+    }
+  }
+
+  open(){
+    this.clear()
+    let new_shape: Shape | null = null
+
+    this.look.forEach(shape => {
+      switch(shape.type){
+        case "green":
+          new_shape = new Rectangle(shape.x, shape.y, 40, 40, "green")
+          new_shape.setType("green")
+          new_shape.draw(this.canvasContext)
+          this.garden.push(new_shape)
+          break
+        case "pool":
+          new_shape = new Rectangle(shape.x, shape.y, 500, 150, "blue")
+          new_shape.setType("pool")
+          new_shape.draw(this.canvasContext)
+          this.garden.push(new_shape)
+          break
+        case "table":
+          new_shape = new Circle(shape.x, shape.y, 15, "sienna")
+          new_shape.setType("table")
+          new_shape.draw(this.canvasContext)
+          this.garden.push(new_shape)
+          break
+        case "chair":
+          new_shape = new Rectangle(shape.x, shape.y, 40, 60, "grey")
+          new_shape.setType("chair")
+          new_shape.draw(this.canvasContext)
+          this.garden.push(new_shape)
+          break
+      }
+    })
+
+    localStorage.setItem("garden", JSON.stringify(this.garden))
+
   }
 
 }

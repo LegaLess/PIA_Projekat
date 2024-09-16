@@ -1,0 +1,83 @@
+<div class="d-flex flex-row col-10 mx-auto mt-5">
+    <table class="table table-info table-striped table-bordered me-4 align-self-start">
+        <thead>
+            <tr>
+            <th scope="col" class="text-center">#</th>
+            <th scope="col" class="text-center">Firm</th>
+            <th scope="col" class="text-center">Job date</th>
+            <th scope="col" class="text-center">Services</th>
+            <th scope="col" class="text-center"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let job of jobs_ongoing; let ind = index" class="text-center">
+                <td class="fw-bold">{{ind+1}}</td>
+                <td>
+                    {{job.firm}}
+                </td>
+                <td>
+                    {{job.job_date}}
+                </td>
+                <td>
+                    {{job.services}}
+                </td>
+                <td>
+                    <button class="btn btn-primary" (click)="cancel(job)" *ngIf="cancelAvailable(job)">Cancel</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-info table-striped table-bordered">
+        <thead>
+            <tr>
+            <th scope="col" class="text-center">#</th>
+            <th scope="col" class="text-center">Firm</th>
+            <th scope="col" class="text-center">Job date</th>
+            <th scope="col" class="text-center">Comment</th>
+            <th scope="col" class="text-center">Rating</th>
+            <th scope="col" class="text-center"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let job of jobs_finished; let ind = index">
+                <tr class="text-center">
+                    <td class="fw-bold">{{ind+1}}</td>
+                    <td>
+                        {{job.firm}}
+                    </td>
+                    <td>
+                        {{job.job_date}}
+                    </td>
+                    <td>
+                        {{job.comment}}
+                    </td>
+                    <td>
+                        {{job.rating}}
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="toggle(ind)" *ngIf="job.rating == -1">Rate</button>
+                    </td>
+                </tr>
+                <tr *ngIf="open_index == ind">
+                    <td colspan="2">
+                        Comment: 
+                        <input type="text" [(ngModel)]="comment">
+                    </td>
+                    <td colspan="2">
+                        <star-rating 
+                        labelText="Rating: "
+                        [hoverEnabled]="true"
+                        [rating]="rating"
+                        [readOnly]="false"
+                        (starClickChange)="ratingChange($event)"
+                        >
+                        </star-rating>
+                    </td>
+                    <td colspan="2">
+                        <button class="btn btn-primary" (click)="submit(job)" *ngIf="job.rating == -1">Submit</button>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+</div>

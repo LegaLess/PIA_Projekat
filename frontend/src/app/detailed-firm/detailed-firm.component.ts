@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { JobPrivateService } from '../services/job-private.service';
 import { JobRestaurantService } from '../services/job-restaurant.service';
 import * as lmap from 'leaflet'
+import { User } from '../models/user';
 
 @Component({
   selector: 'app-detailed-firm',
@@ -19,17 +20,18 @@ export class DetailedFirmComponent implements AfterViewInit {
   // Ova promenljiva se posle koristi da bi prikazali mapu
 
   firm: Firm = new Firm()
+  logged: User = new User()
   firm_loaded: boolean = false
   today: Date = new Date()
-  // step: number = 0
-  step: number = 2
+  step: number = 0
+  // step: number = 2
   job_date: Date = new Date()
   job_date_bool: boolean = false
   job_time: Date = new Date()
   job_time_bool: boolean = false
   garden_size: number = 0
-  // garden_type: string = ""
-  garden_type: string = "private"
+  garden_type: string = ""
+  // garden_type: string = "private"
   pool_size: number = 0
   greenery_size: number = 0
   tac_size: number = 0
@@ -45,10 +47,11 @@ export class DetailedFirmComponent implements AfterViewInit {
 
   ngOnInit(){
     let x = localStorage.getItem("selected_firm")
-    if(x) {
+    let y = localStorage.getItem("logged")
+    if(x && y) {
       this.firm = JSON.parse(x)
+      this.logged = JSON.parse(y)
       this.firm_loaded = true
-            
     }
     this.firm.services.forEach(nes => {
       this.services_bool.push(false)
@@ -116,23 +119,50 @@ export class DetailedFirmComponent implements AfterViewInit {
         if(services_string != "") services_string = services_string.slice(0, -1)
         
         if(this.garden_type == "private"){
-          this.serviceJP.addNew(schedule_date_string, job_date_string, this.garden_size, this.pool_size, this.greenery_size, 
+          this.serviceJP.addNew(this.firm.name, this.logged.username, schedule_date_string, job_date_string, this.garden_size, this.pool_size, this.greenery_size, 
                                 this.tac_size, this.details, services_string, false, -1).subscribe(code => {
               console.log(code);
-              this.show_success = true
+              
+              this.serviceJP.getMaxId().subscribe(id => {
+                let look_data = new FormData()
+                let x = localStorage.getItem('garden')
+                let look: any
+                if(x) look = JSON.parse(x)
+                const fileJson = new File([JSON.stringify(look)], id.toString() + ".json", {type: "application/json'"});
+                look_data.append('look', fileJson, id.toString() + ".json")
+                this.serviceJP.saveGardenLook(look_data).subscribe(res => {
+                  
+                  this.show_success = true
+                  setTimeout(() => {
+                    this.router.navigate(["firms"])
+                    localStorage.removeItem('garden')
+                  }, 4000);
+                })
+              })
 
-              setTimeout(() => {
-                this.router.navigate(["firms"])
-              }, 4000);
           })
         } else {
-          this.serviceJR.addNew(schedule_date_string, job_date_string, this.garden_size, this.fountain_size, this.greenery_size, 
+          this.serviceJR.addNew(this.firm.name, this.logged.username, schedule_date_string, job_date_string, this.garden_size, this.fountain_size, this.greenery_size, 
             this.n_tables, this.n_chairs, this.details, services_string, false, -1).subscribe(code => {
               console.log(code);
-              this.show_success = true
-              setTimeout(() => {
-                this.router.navigate(["firms"])
-              }, 4000);
+
+              this.serviceJR.getMaxId().subscribe(id => {
+                let look_data = new FormData()
+                let x = localStorage.getItem('garden')
+                let look: any
+                if(x) look = JSON.parse(x)
+                const fileJson = new File([JSON.stringify(look)], id.toString() + ".json", {type: "application/json'"});
+                look_data.append('look', fileJson, id.toString() + ".json")
+                this.serviceJR.saveGardenLook(look_data).subscribe(res => {
+                  
+                  this.show_success = true
+                  setTimeout(() => {
+                    this.router.navigate(["firms"])
+                    localStorage.removeItem('garden')
+                  }, 4000);
+                })
+              })
+
           })
         }
         
