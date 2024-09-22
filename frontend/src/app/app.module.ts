@@ -21,6 +21,11 @@ import { DetailedFirmComponent } from './detailed-firm/detailed-firm.component'
 import { GoogleMap, GoogleMapsModule } from '@angular/google-maps';
 import { CanvasComponent } from './canvas/canvas.component';
 import { AppointmentsComponent } from './appointments/appointments.component';
+import { MaintenancePageComponent } from './maintenance-page/maintenance-page.component';
+import { AppointmentsDecoratorComponent } from './appointments-decorator/appointments-decorator.component';
+import { MaintenanceDecoratorComponent } from './maintenance-decorator/maintenance-decorator.component';
+import { StatisticsComponent } from './statistics/statistics.component';
+import { NgChartsModule } from 'ng2-charts';
 
 
 @NgModule({
@@ -39,7 +44,11 @@ import { AppointmentsComponent } from './appointments/appointments.component';
     FirmsComponent,
     DetailedFirmComponent,
     CanvasComponent,
-    AppointmentsComponent
+    AppointmentsComponent,
+    MaintenancePageComponent,
+    AppointmentsDecoratorComponent,
+    MaintenanceDecoratorComponent,
+    StatisticsComponent
   ],
   imports: [
     BrowserModule,
@@ -49,7 +58,8 @@ import { AppointmentsComponent } from './appointments/appointments.component';
     RecaptchaModule,
     RecaptchaFormsModule,
     StarRatingModule.forRoot(),
-    GoogleMapsModule
+    GoogleMapsModule,
+    NgChartsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

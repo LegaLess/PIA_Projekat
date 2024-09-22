@@ -11,4 +11,5 @@ export class User{
     email: string = ""
     pfp_path: string = ""
     credit_card_number: string = ""
+    blocked: boolean = false
 }

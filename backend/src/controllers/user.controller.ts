@@ -1,7 +1,6 @@
 import express from 'express'
 import UserM from '../models/user'
 import RegPendingM from '../models/pending_registration'
-import user from '../models/user'
 
 export class UserController{
     login = (req: express.Request, res: express.Response)=>{
@@ -26,10 +25,11 @@ export class UserController{
         let emailT = req.body.email
         let pfp_pathT = req.body.pfp_path
         let credit_card_numberT = req.body.credit_card_number
+        let blockedT = req.body.blocked
 
         RegPendingM.insertMany({username: usernameT, password: passwordT, name: nameT, surname: surnameT,
             type: typeT, sex: sexT, address: addressT, contact_number: contact_numberT, email: emailT, pfp_path: pfp_pathT,
-            credit_card_number: credit_card_numberT
+            credit_card_number: credit_card_numberT, blocked: blockedT
         }).then(code => {
             res.json(code)
         }).catch(err => {
@@ -38,6 +38,10 @@ export class UserController{
     }
 
     profileImageUpload = (req: express.Request, res: express.Response) => {
+        res.json("uspesno")
+    }
+
+    gardenImageUpload = (req: express.Request, res: express.Response) => {
         res.json("uspesno")
     }
 
@@ -121,11 +125,25 @@ export class UserController{
     changePassword = (req: express.Request, res: express.Response) => {
         let usernameT = req.body.username;
         let passwordT = req.body.new_pass
-        console.log(usernameT, passwordT)
+
         UserM.updateOne({username: usernameT}, {password: passwordT}).then(code => {
             res.json(code)
         }).catch(err => {
             console.log(err)
         })
+    }
+
+    setBlocked = (req: express.Request, res: express.Response) => {
+        
+        let usernameT = req.body.username
+        let blockedT = req.body.blocked
+
+        UserM.updateOne({username: usernameT}, {blocked: blockedT}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    
     }
 }

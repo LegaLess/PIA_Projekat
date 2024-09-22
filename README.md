@@ -7,13 +7,17 @@
 - [ ] Zavrsiti stranicu neregistrovanog korisnika
 - [X] Canvas
 - [X] Steps forma
-- [ ] Zavrsiti vlasnikovu stranicu
+- [X] Zavrsiti vlasnikovu stranicu
 - [X] Implementirati JSON fajl za canvas i cuvati ga na back-u
 - [ ] Proveriti gde sam zaboravio .catch
+- [ ] Dodati fontanu u canvas
+
+
 
 
 
 dodati firmu, vlasnika, komentar staviti da majstori imaju 2 dana da zavrse bastu
+servicing request: firma, request_date, job_id, job_type
 
 
 

@@ -39,4 +39,20 @@ jobRRouter.route("/delete").post(
     (req,res)=>new JobRestaurantController().delete(req, res)
 )
 
+jobRRouter.route("/setMaintenance").post(
+    (req,res)=>new JobRestaurantController().setMaintenance(req, res)
+)
+
+jobRRouter.route("/accept").post(
+    (req,res)=>new JobRestaurantController().accept(req, res)
+)
+
+jobRRouter.route("/setFinished").post(
+    (req,res)=>new JobRestaurantController().setFinished(req, res)
+)
+
+jobRRouter.route("/setFinishedDate").post(
+    (req,res)=>new JobRestaurantController().setFinishedDate(req, res)
+)
+
 export default jobRRouter;

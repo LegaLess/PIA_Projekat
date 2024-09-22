@@ -1,0 +1,48 @@
+<div class="d-flex flex-row col-10 mx-auto mt-5">
+    <table class="table table-info table-striped table-bordered me-3 align-self-start">
+        <thead>
+            <tr>
+            <th scope="col" class="text-center">#</th>
+            <th scope="col" class="text-center">Request date</th>
+            <th scope="col" class="text-center">Requested by</th>
+            <th scope="col" class="text-center">Job type</th>
+            <th scope="col" class="text-center"></th>
+            <th scope="col" class="text-center"></th>
+
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let req of maintenance_requests; let ind = index">
+                <tr class="text-center">
+                    <td class="fw-bold">{{ind+1}}</td>
+                    <td>
+                        {{req.request_date}}
+                    </td>
+                    <td>
+                        {{req.requested_by}}
+                    </td>
+                    <td>
+                        {{req.job_type}}
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="toggle(ind)">Accept</button>
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="decline(req)">Decline</button>
+                    </td>
+                </tr>
+                <tr *ngIf="open_index == ind" class="text-center">
+                    <td colspan="4">
+                        <label for="datetime" class="me-3">Planned date to finish: </label>
+                        <input id="datetime" type="date" [(ngModel)]="req_fin_date" (change)="dateChange()">
+                        <input id="datetime" type="time" [(ngModel)]="req_fin_time" (change)="timeChange()">
+                    </td>
+                    <td colspan="2">
+                        <button class="btn btn-primary" (click)="submit(req)">Submit</button>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+</div>
+

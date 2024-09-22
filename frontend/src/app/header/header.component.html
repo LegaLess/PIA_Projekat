@@ -11,7 +11,7 @@
                 <a class="nav-link" [ngClass]="{ active: isActive('firms')}" routerLink="firms">Starting page</a>
               </li>
             </ul>
-            <ul class="navbar-nav" *ngIf="logged_bool">
+            <ul class="navbar-nav" *ngIf="logged_bool && logged.type == 'Owner'">
               <li class="nav-item">
                 <a class="nav-link" [ngClass]="{ active: isActive('profile')}" routerLink="profile">Profile</a>
               </li>
@@ -22,12 +22,31 @@
                 <a class="nav-link" [ngClass]="{ active: isActive('appointments')}" routerLink="appointments">Appointments</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" [ngClass]="{ active: isActive('...')}" routerLink="profile">Maintenance</a> <!-- TODO promeniti link -->
+                <a class="nav-link" [ngClass]="{ active: isActive('maintenance')}" routerLink="maintenance" *ngIf="logged.type == 'Owner'">Maintenance</a> <!-- TODO promeniti link -->
               </li>
               <li class="nav-item">
-                <a class="nav-link" [ngClass]="{ active: isActive('...')}" routerLink="change_pass">Change password</a> <!-- TODO promeniti link -->
+                <a class="nav-link" [ngClass]="{ active: isActive('change_pass')}" routerLink="change_pass">Change password</a> <!-- TODO promeniti link -->
               </li>
             </ul>
+
+            <ul class="navbar-nav" *ngIf="logged_bool && logged.type == 'Decorator'">
+              <li class="nav-item">
+                <a class="nav-link" [ngClass]="{ active: isActive('profile')}" routerLink="profile">Profile</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" [ngClass]="{ active: isActive('appointments-decorator')}" routerLink="appointments-decorator">Appointments</a> <!-- TODO promeniti link -->
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" [ngClass]="{ active: isActive('maintenance-decorator')}" routerLink="maintenance-decorator">Maintenance</a> <!-- TODO promeniti link -->
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" [ngClass]="{ active: isActive('statistics')}" routerLink="statistics">Statistics</a> <!-- TODO promeniti link -->
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" [ngClass]="{ active: isActive('change_pass')}" routerLink="change_pass">Change password</a> <!-- TODO promeniti link -->
+              </li>
+            </ul>
+
             <ul class="navbar-nav ms-auto" *ngIf="logged_bool">
               <li class="nav-item">
                 <button type="button" class="btn btn-secondary" (click)="logout()">Log out</button>

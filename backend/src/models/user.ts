@@ -12,7 +12,8 @@ const userSchema = new mongoose.Schema(
         contact_number: String,
         email: String,
         pfp_path: String,
-        credit_card_number: String
+        credit_card_number: String,
+        blocked: Boolean
     },
     {
         versionKey:false  

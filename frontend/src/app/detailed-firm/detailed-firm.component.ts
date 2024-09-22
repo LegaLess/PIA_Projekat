@@ -109,8 +109,16 @@ export class DetailedFirmComponent implements AfterViewInit {
         
         let job_date_string = ""        
         job_date_string = this.job_date.toString() + ' ' + this.job_time.toString()
-        console.log(schedule_date_string);
-        
+
+        let job_finished_date = new Date(job_date_string)
+        job_finished_date.setDate(job_finished_date.getDate() + 2)
+        let job_finished_date_string = ""
+        job_finished_date_string = job_finished_date.getFullYear() + '-' + ((job_finished_date.getMonth() + 1 < 10) ? '0' : '') + 
+                                (job_finished_date.getMonth() + 1) + '-' + 
+                                ((job_finished_date.getDate() < 10) ? '0' : '') + job_finished_date.getDate() + ' ' + 
+                                ((job_finished_date.getHours() < 10) ? '0' : '') + job_finished_date.getHours() + ':' +
+                                ((job_finished_date.getMinutes() < 10) ? '0' : '') + job_finished_date.getMinutes()
+
         let services_string = ""
 
         for (let i = 0; i < this.firm.services.length; i++) {
@@ -119,9 +127,8 @@ export class DetailedFirmComponent implements AfterViewInit {
         if(services_string != "") services_string = services_string.slice(0, -1)
         
         if(this.garden_type == "private"){
-          this.serviceJP.addNew(this.firm.name, this.logged.username, schedule_date_string, job_date_string, this.garden_size, this.pool_size, this.greenery_size, 
+          this.serviceJP.addNew(this.firm.name, this.logged.username, schedule_date_string, job_date_string, job_finished_date_string, this.garden_size, this.pool_size, this.greenery_size, 
                                 this.tac_size, this.details, services_string, false, -1).subscribe(code => {
-              console.log(code);
               
               this.serviceJP.getMaxId().subscribe(id => {
                 let look_data = new FormData()
@@ -142,7 +149,7 @@ export class DetailedFirmComponent implements AfterViewInit {
 
           })
         } else {
-          this.serviceJR.addNew(this.firm.name, this.logged.username, schedule_date_string, job_date_string, this.garden_size, this.fountain_size, this.greenery_size, 
+          this.serviceJR.addNew(this.firm.name, this.logged.username, schedule_date_string, job_date_string, job_finished_date_string, this.garden_size, this.fountain_size, this.greenery_size, 
             this.n_tables, this.n_chairs, this.details, services_string, false, -1).subscribe(code => {
               console.log(code);
 

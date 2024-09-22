@@ -6,6 +6,8 @@ import path from 'path';
 import firmRouter from './routers/firm.router';
 import jobPRouter from './routers/job_private.router';
 import jobRRouter from './routers/job_restaurant.router';
+import maintenanceRouter from './routers/maintenance.router';
+import declineRouter from './routers/decline.router';
 
 const app = express();
 
@@ -24,6 +26,9 @@ router.use('/user', userRouter)
 router.use('/firm', firmRouter)
 router.use('/job-private', jobPRouter)
 router.use('/job-restaurant', jobRRouter)
+router.use('/maintenance', maintenanceRouter)
+router.use('/decline', declineRouter)
+
 
 
 

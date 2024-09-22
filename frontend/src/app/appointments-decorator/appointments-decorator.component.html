@@ -1,0 +1,102 @@
+<div class="d-flex flex-row col-10 mx-auto mt-5">
+    <table class="table table-info table-striped table-bordered me-4 align-self-start caption-top">
+        <caption class="fw-bold text-center"><h3>All jobs</h3></caption>
+        <thead>
+            <tr>
+            <th scope="col" class="text-center">#</th>
+            <th scope="col" class="text-center">Requested by</th>
+            <th scope="col" class="text-center">Job date</th>
+            <th scope="col" class="text-center">Garden size</th>
+            <th scope="col" class="text-center">Job type</th>
+            <th scope="col" class="text-center" *ngIf="!logged.blocked"></th>
+            <th scope="col" class="text-center"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let job of jobs; let ind = index">
+                <tr  class="text-center">
+                    <td class="fw-bold">{{ind+1}}</td>
+                    <td>
+                        {{job.requested}}
+                    </td>
+                    <td>
+                        {{job.job_date}}
+                    </td>
+                    <td>
+                        {{job.garden_size}}
+                    </td>
+                    <td>
+                        {{job.type}}
+                    </td>
+                    <td *ngIf="!logged.blocked">
+                        <button class="btn btn-primary" (click)="accept(job)">Accept</button>
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="toggle(ind)">Decline</button>
+                    </td>
+                </tr>
+                <tr *ngIf="open_index_all == ind">
+                    <td colspan="4">
+                        Comment: 
+                        <input type="text" [(ngModel)]="comment">
+                    </td>
+                    <td colspan="3">
+                        <button class="btn btn-primary" (click)="submit(job)">Submit</button>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+    <table class="table table-info table-striped table-bordered me-4 align-self-start caption-top">
+        <caption class="fw-bold text-center"><h3>My jobs</h3></caption>
+        <thead>
+            <tr>
+            <th scope="col" class="text-center">#</th>
+            <th scope="col" class="text-center">Requested by</th>
+            <th scope="col" class="text-center">Job date</th>
+            <th scope="col" class="text-center">Job finished date</th>
+            <th scope="col" class="text-center">Garden size</th>
+            <th scope="col" class="text-center">Job type</th>
+            <th scope="col" class="text-center"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let job of jobs_acc; let ind = index">
+                <tr  class="text-center">
+                    <td class="fw-bold">{{ind+1}}</td>
+                    <td>
+                        {{job.requested}}
+                    </td>
+                    <td>
+                        {{job.job_date}}
+                    </td>
+                    <td>
+                        {{job.job_finished_date}}
+                    </td>
+                    <td>
+                        {{job.garden_size}}
+                    </td>
+                    <td>
+                        {{job.type}}
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="toggle_my(ind)" *ngIf="photo_needed(job)">Add photo</button>
+                    </td>
+                </tr>
+                <tr *ngIf="open_index_my == ind">
+                    <td colspan="4">
+                        <label for="g_pic" class="form-label">Garden picture</label>
+                        <input type="file" name="g_pic" class="form-control fs-10 file-upload" id="g_pic" accept=".png, .jpg, .jpeg" (change)="fileSelected($event)">
+                    </td>
+                    <td colspan="3">
+                        <button class="btn btn-primary" (click)="confirm_garden_picture(job._id, job.type)">Confirm</button>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+</div>
+
+<div class="alert alert-danger ms-3 me-3" *ngIf="message != ''">
+    {{message}}
+</div>

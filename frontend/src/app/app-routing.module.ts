@@ -10,6 +10,10 @@ import { ChangePassComponent } from './change-pass/change-pass.component';
 import { FirmsComponent } from './firms/firms.component';
 import { DetailedFirmComponent } from './detailed-firm/detailed-firm.component';
 import { AppointmentsComponent } from './appointments/appointments.component';
+import { MaintenancePageComponent } from './maintenance-page/maintenance-page.component';
+import { AppointmentsDecoratorComponent } from './appointments-decorator/appointments-decorator.component';
+import { MaintenanceDecoratorComponent } from './maintenance-decorator/maintenance-decorator.component';
+import { StatisticsComponent } from './statistics/statistics.component';
 
 const routes: Routes = [{
   path: '',
@@ -23,7 +27,11 @@ const routes: Routes = [{
     {path:"change_pass", component: ChangePassComponent},
     {path:"firms", component: FirmsComponent},
     {path:"detailed-firm", component: DetailedFirmComponent},
-    {path:"appointments", component: AppointmentsComponent}
+    {path:"appointments", component: AppointmentsComponent},
+    {path:"maintenance", component: MaintenancePageComponent},
+    {path:"appointments-decorator", component: AppointmentsDecoratorComponent},
+    {path:"maintenance-decorator", component: MaintenanceDecoratorComponent},
+    {path:"statistics", component: StatisticsComponent}
     ]
   }
 ];

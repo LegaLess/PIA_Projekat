@@ -39,4 +39,20 @@ jobPRouter.route("/delete").post(
     (req,res)=>new JobPrivateController().delete(req, res)
 )
 
+jobPRouter.route("/setMaintenance").post(
+    (req,res)=>new JobPrivateController().setMaintenance(req, res)
+)
+
+jobPRouter.route("/accept").post(
+    (req,res)=>new JobPrivateController().accept(req, res)
+)
+
+jobPRouter.route("/setFinished").post(
+    (req,res)=>new JobPrivateController().setFinished(req, res)
+)
+
+jobPRouter.route("/setFinishedDate").post(
+    (req,res)=>new JobPrivateController().setFinishedDate(req, res)
+)
+
 export default jobPRouter;

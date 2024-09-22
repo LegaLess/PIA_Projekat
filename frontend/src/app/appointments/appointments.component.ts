@@ -38,12 +38,12 @@ export class AppointmentsComponent {
     this.jobPS.getAll().subscribe(jobsP => {
       jobsP.forEach(job_p => {
         job_p.type = "private"
-        this.jobs.push(job_p)
+        if(job_p.requested == this.logged.username) this.jobs.push(job_p)
       })
       this.jobRS.getAll().subscribe(jobsR => {
         jobsR.forEach(job => {
           job.type = "restaurant"
-          this.jobs.push(job)
+          if(job.requested == this.logged.username) this.jobs.push(job)
         })
         
         this.jobs.forEach(job => {

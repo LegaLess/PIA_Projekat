@@ -31,12 +31,17 @@ export class UserService {
       email: fd.get('email'),
       pfp_path: fd.get('pfp_path'),
       credit_card_number: fd.get('credit_card_number'),
+      blocked: false
     }
     return this.http.post<string>("http://localhost:4000/user/register", data)
   }
 
   pfpUpload(imageFD: FormData){
     return this.http.post<string>("http://localhost:4000/user/pfpUpload", imageFD)
+  }
+
+  gardenImageUpload(gImage: FormData){
+    return this.http.post<string>("http://localhost:4000/user/gardenImageUpload", gImage)
   }
 
   changeName(usernameT: string, nameT: string){
@@ -101,5 +106,13 @@ export class UserService {
       new_pass: np
     }
     return this.http.post<string>("http://localhost:4000/user/changePassword", data)
+  }
+
+  setBlocked(usernameT: string, blockedT: boolean){
+    const data = {
+      username: usernameT,
+      blocked: blockedT
+    }
+    return this.http.post<string>("http://localhost:4000/user/setBlocked", data)
   }
 }

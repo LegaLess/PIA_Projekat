@@ -3,11 +3,15 @@ import { UserController } from '../controllers/user.controller'
 
 const multer = require('multer');
 const storage = multer.diskStorage({
-    destination: (req: any, file: any, cb:any) => {
-      cb(null, 'Data/Profile\ images')
+    destination: (req: any, file: any, cb:any) => {              
+        if(file.fieldname == "garden_image"){
+            cb(null, 'Data/gallery')
+        } else {
+            cb(null, 'Data/Profile\ images')
+        }
     },
     filename: (req: any, file: any, cb: any) => {
-      cb(null, file.originalname)
+        cb(null, file.originalname)
     }
 })
   
@@ -24,6 +28,10 @@ userRouter.route("/register").post(
 
 userRouter.route("/pfpUpload").post(upload.single('image'),
     (req,res)=>new UserController().profileImageUpload(req,res)
+)
+
+userRouter.route("/gardenImageUpload").post(upload.single('garden_image'),
+    (req,res)=>new UserController().gardenImageUpload(req,res)
 )
 
 userRouter.route("/changeName").post(
@@ -57,5 +65,10 @@ userRouter.route("/changePfp_path").post(
 userRouter.route("/changePassword").post(
     (req,res)=>new UserController().changePassword(req,res)
 )
+
+userRouter.route("/setBlocked").post(
+    (req,res)=>new UserController().setBlocked(req,res)
+)
+
 
 export default userRouter;

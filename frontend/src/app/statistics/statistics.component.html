@@ -1,0 +1,24 @@
+<div class="d-flex flex-column mx-auto my-auto mt-5">
+    <div class="d-flex flex-row mx-auto my-auto ps-3 pt-3 pb-3" style="height: 40vh; width: 60%; background-color: rgba(13,202,240,0.8);">
+        <canvas baseChart
+            [data]="pie_chart_data"
+            [options]="pie_chart_options"
+            [type]="pie_chart_type">
+        </canvas>
+        
+        <canvas baseChart
+            [data]="bar_chart_data"
+            [options]="bar_chart_options"
+            [type]="bar_chart_type">
+        </canvas>
+    </div>
+    <div class="d-flex flex-row mx-auto my-auto mt-3 pt-3 ps-3 pb-3 pe-3" style="height: 40vh; width: 40%; background-color: rgba(13,202,240,0.8);">
+        <canvas baseChart
+            [data]="histogram_chart_data"
+            [options]="histogram_chart_options"
+            [type]="histogram_chart_type">
+        </canvas>
+    </div>
+</div>
+
+

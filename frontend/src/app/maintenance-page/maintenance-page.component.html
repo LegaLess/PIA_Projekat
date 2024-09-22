@@ -1,0 +1,57 @@
+<div class="d-flex flex-row col-10 mx-auto mt-5">
+    <table class="table table-info table-striped table-bordered me-3 align-self-start">
+        <thead>
+            <tr>
+            <th scope="col" class="text-center">#</th>
+            <th scope="col" class="text-center">Job finished date / Last maintenance</th>
+            <th scope="col" class="text-center">Water related stuff area</th>
+            <th scope="col" class="text-center"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let job of jobs_finished; let ind = index">
+                <tr class="text-center">
+                    <td class="fw-bold">{{ind+1}}</td>
+                    <td>
+                        {{job.job_finished_date}}
+                    </td>
+                    <td>
+                        <span *ngIf="job.type == 'private'">{{job.pool_size}}</span>
+                        <span *ngIf="job.type == 'restaurant'">{{job.fountain_size}}</span>
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="request(job)" *ngIf="maintenanceAvailable(job)">Request maintenance</button>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+    <table class="table table-info table-striped table-bordered align-self-start">
+        <thead>
+            <tr>
+            <th scope="col" class="text-center">#</th>
+            <th scope="col" class="text-center">Job finished date / Last maintenance</th>
+            <th scope="col" class="text-center">Water related stuff area</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let job of jobs_under_maintenance; let ind = index">
+                <tr class="text-center">
+                    <td class="fw-bold">{{ind+1}}</td>
+                    <td>
+                        {{job.job_finished_date}}
+                    </td>
+                    <td>
+                        <span *ngIf="job.type == 'private'">{{job.pool_size}}</span>
+                        <span *ngIf="job.type == 'restaurant'">{{job.fountain_size}}</span>
+                    </td>
+                </tr>
+            </ng-container>
+        </tbody>
+    </table>
+</div>
+
+<div class="alert alert-success m-2" role="alert" *ngIf="show_success">
+    Request successfully sent!
+</div>
+

@@ -72,4 +72,55 @@ export class JobPrivateController{
             
         })
     }
+
+    setMaintenance = (req: express.Request, res: express.Response) => {
+        let id = req.body._id
+        let status = req.body.maintenance
+
+
+
+        JobPM.findByIdAndUpdate(id, {$set: {maintenance: status}}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    }
+
+    accept = (req: express.Request, res: express.Response) => {
+        let username = req.body.username
+        let id = req.body._id
+
+        JobPM.findByIdAndUpdate(id, {$set: {accepted_by: username}}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    }
+
+    setFinished = (req: express.Request, res: express.Response) => {
+        let finishedT = req.body.finished
+        let id = req.body._id
+
+        JobPM.findByIdAndUpdate(id, {$set: {finished: finishedT}}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+
+    }
+
+    setFinishedDate = (req: express.Request, res: express.Response) => {
+        let finished_date = req.body.finished_date
+        let _idT = req.body._idT
+
+        JobPM.findByIdAndUpdate(_idT, {$set: {job_finished_date: finished_date}}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    }
 }

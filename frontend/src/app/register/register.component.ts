@@ -107,10 +107,10 @@ export class RegisterComponent {
     fd.append('credit_card_number', this.credit_card_number)
 
     if(this.pfp) {
-      fd.append('pfp_path', this.username + this.pfp.name.slice(this.name.length-4))
+      fd.append('pfp_path', this.username + this.pfp.name.slice(this.pfp.name.length-4))
       
       let imageFormData = new FormData()
-      imageFormData.append('image', this.pfp, this.username + this.pfp.name.slice(this.name.length-4))
+      imageFormData.append('image', this.pfp, this.username + this.pfp.name.slice(this.pfp.name.length-4))
       
       this.userS.pfpUpload(imageFormData).subscribe(res => {
         console.log(res)
