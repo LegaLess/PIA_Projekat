@@ -124,13 +124,17 @@ export class CanvasComponent implements AfterViewInit {
         this.selectedShape = new Rectangle(0, 0, 500, 150, "blue")
         this.selectedShape.setType("pool")
         break
-        case "chair":
-        this.selectedShape = new Rectangle(0, 0, 40, 60, "grey")
-        this.selectedShape.setType("chair")
-        break
+      case "chair":
+      this.selectedShape = new Rectangle(0, 0, 40, 60, "grey")
+      this.selectedShape.setType("chair")
+      break
       case "green":
         this.selectedShape = new Rectangle(0, 0, 40, 40, "green")
         this.selectedShape.setType("green")
+        break
+      case "fountain":
+        this.selectedShape = new Circle(0, 0, 45, "cyan")
+        this.selectedShape.setType("fountain")
         break
     }
   }
@@ -185,6 +189,12 @@ export class CanvasComponent implements AfterViewInit {
         case "chair":
           new_shape = new Rectangle(shape.x, shape.y, 40, 60, "grey")
           new_shape.setType("chair")
+          new_shape.draw(this.canvasContext)
+          this.garden.push(new_shape)
+          break
+        case "fountain":
+          new_shape = new Circle(shape.x, shape.y, 45,  "cyan")
+          new_shape.setType("fountain")
           new_shape.draw(this.canvasContext)
           this.garden.push(new_shape)
           break

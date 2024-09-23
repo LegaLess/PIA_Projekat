@@ -10,4 +10,5 @@ export class Firm{
     services: FirmServiceDB[] = []
     phone_number: string = ""
     comments: string[] = []
+    anual_leave: string = ""
 }

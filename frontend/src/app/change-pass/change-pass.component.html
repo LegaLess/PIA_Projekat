@@ -1,6 +1,10 @@
 <div id="cp" class="d-flex flex-column justify-content-center col-10 col-md-6 mx-auto my-auto fs-5">
     <form class="d-flex w-100 flex-wrap p-3 rounded-2">
         <div class="mb-3 col-12">
+            <label for="username" class="form-label">Username</label>
+            <input [(ngModel)]="username" type="text" name="username" class="form-control fs-4" id="username" >
+        </div>
+        <div class="mb-3 col-12">
             <label for="old_pass" class="form-label">Old Password</label>
             <input [(ngModel)]="old_pass" type="password" name="old_pass" class="form-control fs-4" id="old_pass" >
         </div>

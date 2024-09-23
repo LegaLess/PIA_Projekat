@@ -12,4 +12,6 @@ export class User{
     pfp_path: string = ""
     credit_card_number: string = ""
     blocked: boolean = false
+    active: boolean = true
+    works_for: string = ""
 }

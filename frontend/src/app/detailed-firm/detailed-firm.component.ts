@@ -42,6 +42,8 @@ export class DetailedFirmComponent implements AfterViewInit {
   details: string = ""
   message: string = ""
   show_success: boolean = false
+  anual_leave_start: Date = new Date()
+  anual_leave_end: Date = new Date()
 
   constructor(private serviceJP: JobPrivateService, private serviceJR: JobRestaurantService, private router: Router) { }
 
@@ -56,6 +58,9 @@ export class DetailedFirmComponent implements AfterViewInit {
     this.firm.services.forEach(nes => {
       this.services_bool.push(false)
     })
+
+    this.anual_leave_start = new Date(this.firm.anual_leave.split(' ')[0])
+    this.anual_leave_end = new Date(this.firm.anual_leave.split(' ')[1])
 
   }
 
@@ -86,6 +91,8 @@ export class DetailedFirmComponent implements AfterViewInit {
                                   parseInt(this.job_time.toString().slice(3)))
     if((!this.job_date_bool || !this.job_time_bool || this.garden_size <= 0 || this.garden_type == "") && this.step == 1){
       this.message = "You need to fill in all the fields (garden area size can't be negative)"
+    } else if(job_proper_date >= this.anual_leave_start && job_proper_date <= this.anual_leave_end){
+      this.message = "The firm is on an anual leave at that time"
     } else if(job_proper_date <= this.today){
 
       this.message = "The job needs to be scheaduled for at least tomorrow"

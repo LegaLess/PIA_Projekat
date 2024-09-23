@@ -4,6 +4,9 @@
             <label for="username" class="form-label">Username</label>
             <input [(ngModel)]="username" type="text" name="username" class="form-control fs-10" id="username" >
         </div>
+        <div [ngStyle]="{'font-size': '1rem'}" class="alert alert-danger col-12" *ngIf="message_username != ''">
+            {{message_username}}
+        </div>
         <div class="col-12 col-md-6 mb-3">
             <label for="password" class="form-label">Password</label>
             <input [(ngModel)]="password" type="password" name="password" class="form-control fs-10" id="password">
@@ -68,6 +71,9 @@
         <div class="mb-3 col-12">
             <label for="email" class="form-label">Email</label>
             <input [(ngModel)]="email" type="text" name="email" class="form-control fs-10" id="email">
+        </div>
+        <div [ngStyle]="{'font-size': '1rem'}" class="alert alert-danger col-12" *ngIf="message_email != ''">
+            {{message_email}}
         </div>
         <div class="mb-3 col-12">
             <label for="pfp" class="form-label">Pfp</label>

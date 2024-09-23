@@ -35,62 +35,74 @@ export class LoginComponent {
       this.password = CryptoES.SHA256(this.password).toString()
       this.userServis.login(this.username, this.password).subscribe(usr => {
         if(usr){
-          if(usr.type == "Owner") {
-            this.message = ""
-            // this.router.navigate(['owner'])
-            localStorage.setItem("logged", JSON.stringify(usr))
-            this.router.navigate(['profile'])
-          }
-          else if(usr.type == "Decorator") {
-            this.message = ""
-            
-            this.firmS.getAllSearch('', '').subscribe(data => {
-              data.forEach(firm => {
-                if(firm.employed.includes(usr.username)){
-                  this.my_firm = firm
-                }
-              })
+          if(!usr.active){
+            this.message = "Your account has been deactivated by admin"
+            this.username = ""
+            this.password = ""
+          } else {
+            if(usr.type == "Owner") {
+              this.message = ""
+              // this.router.navigate(['owner'])
+              localStorage.setItem("logged", JSON.stringify(usr))
+              this.router.navigate(['profile'])
+            }
+            else if(usr.type == "Decorator") {
+              this.message = ""
               
-              this.declineS.getAll().subscribe(data => {
-                this.declines = data
+              this.firmS.getAllSearch('', '').subscribe(data => {
+                data.forEach(firm => {
+                  if(firm.employed.includes(usr.username)){
+                    this.my_firm = firm
+                  }
+                })
                 
-                this.jobPS.getAll().subscribe(jobsP => {
-                  jobsP.forEach(job_p => {
-                    job_p.type = "private"
-                    if(job_p.firm == this.my_firm.name && !job_p.finished && 
-                      job_p.accepted_by == usr.username && !this.job_declined(job_p, usr.username)) {
-                        if(this.should_block(job_p)){
-                          this.userServis.setBlocked(usr.username, true).subscribe(data => {
-                            console.log(data);
-                            
-                          })
-                        }
-                      }
-                    })
-                    this.jobRS.getAll().subscribe(jobsR => {
-                      jobsR.forEach(job => {
-                        job.type = "restaurant"
-                        console.log(this.my_firm);
-                        if(job.firm == this.my_firm.name && !job.finished && 
-                          job.accepted_by == usr.username && !this.job_declined(job, usr.username)) {
-                            if(this.should_block(job)){
-                              this.userServis.setBlocked(usr.username, true).subscribe(data => {
-                                
-                              })
-                            }
+                this.declineS.getAll().subscribe(data => {
+                  this.declines = data
+                  
+                  this.jobPS.getAll().subscribe(jobsP => {
+                    jobsP.forEach(job_p => {
+                      job_p.type = "private"
+                      if(job_p.firm == this.my_firm.name && !job_p.finished && 
+                        job_p.accepted_by == usr.username && !this.job_declined(job_p, usr.username)) {
+                          if(this.should_block(job_p)){
+                            this.userServis.setBlocked(usr.username, true).subscribe(data => {
+                              console.log(data);
+                              
+                            })
                           }
-                        })    
-                        
+                        }
+                      })
+                      this.jobRS.getAll().subscribe(jobsR => {
+                        jobsR.forEach(job => {
+                          job.type = "restaurant"
+                          console.log(this.my_firm);
+                          if(job.firm == this.my_firm.name && !job.finished && 
+                            job.accepted_by == usr.username && !this.job_declined(job, usr.username)) {
+                              if(this.should_block(job)){
+                                this.userServis.setBlocked(usr.username, true).subscribe(data => {
+                                  
+                                })
+                              }
+                            }
+                          })    
+                          
+                        })
                       })
                     })
                   })
-                })
-                
-                localStorage.setItem("logged", JSON.stringify(usr))
-                this.router.navigate(['profile'])
-          } else this.message = "Unknown user type"
+                  
+                  localStorage.setItem("logged", JSON.stringify(usr))
+                  this.router.navigate(['profile'])
+            } else {
+              this.message = "Unknown user type"
+              this.username = ""
+              this.password = ""
+            }
+          }
         } else {
           this.message = "Didn't find a user in DB"
+          this.username = ""
+          this.password = ""
         }
       })
     }

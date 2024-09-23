@@ -70,5 +70,32 @@ userRouter.route("/setBlocked").post(
     (req,res)=>new UserController().setBlocked(req,res)
 )
 
+userRouter.route("/getAll").get(
+    (req,res)=>new UserController().getAll(req,res)
+)
+
+userRouter.route("/setActive").post(
+    (req,res)=>new UserController().setActive(req,res)
+)
+
+userRouter.route("/getAllPendingRegs").get(
+    (req,res)=>new UserController().getAllPendingRegs(req,res)
+)
+
+userRouter.route("/addNewUser").post(
+    (req,res)=>new UserController().addNewUser(req,res)
+)
+
+userRouter.route("/deletePendingReg").post(
+    (req,res)=>new UserController().deletePendingReg(req,res)
+)
+
+userRouter.route("/setWorksFor").post(
+    (req,res)=>new UserController().setWorksFor(req,res)
+)
+
+userRouter.route("/getUserByUsername").post(
+    (req,res)=>new UserController().getUserByUsername(req,res)
+)
 
 export default userRouter;

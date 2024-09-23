@@ -26,6 +26,11 @@ import { AppointmentsDecoratorComponent } from './appointments-decorator/appoint
 import { MaintenanceDecoratorComponent } from './maintenance-decorator/maintenance-decorator.component';
 import { StatisticsComponent } from './statistics/statistics.component';
 import { NgChartsModule } from 'ng2-charts';
+import { AdminComponent } from './admin/admin.component';
+import { AdminLoginComponent } from './admin-login/admin-login.component';
+import { DecoratorFormComponent } from './decorator-form/decorator-form.component';
+import { FirmFormComponent } from './firm-form/firm-form.component';
+import { StartingPageComponent } from './starting-page/starting-page.component';
 
 
 @NgModule({
@@ -48,7 +53,12 @@ import { NgChartsModule } from 'ng2-charts';
     MaintenancePageComponent,
     AppointmentsDecoratorComponent,
     MaintenanceDecoratorComponent,
-    StatisticsComponent
+    StatisticsComponent,
+    AdminComponent,
+    AdminLoginComponent,
+    DecoratorFormComponent,
+    FirmFormComponent,
+    StartingPageComponent
   ],
   imports: [
     BrowserModule,

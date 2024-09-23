@@ -36,6 +36,9 @@ export class JobPrivateController{
         JobPM.find().sort({idJP: -1}).limit(1).then(job => {
             if(job[0]) res.json(job[0].idJP)
             else res.json(-1)
+        }).catch(err => {
+            console.log(err);
+            
         })
     }
 

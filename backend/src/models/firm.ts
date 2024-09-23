@@ -9,7 +9,8 @@ const firmSchema = new mongoose.Schema(
         rating: Number,
         services: Array,
         phone_number: String,
-        comments: Array
+        comments: Array,
+        anual_leave: String
     },
     {
         versionKey:false  

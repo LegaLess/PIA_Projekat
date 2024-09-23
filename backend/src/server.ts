@@ -8,12 +8,15 @@ import jobPRouter from './routers/job_private.router';
 import jobRRouter from './routers/job_restaurant.router';
 import maintenanceRouter from './routers/maintenance.router';
 import declineRouter from './routers/decline.router';
+import declinedUserRouter from './routers/declined_user.router';
 
 const app = express();
 
 app.use(cors())
 app.use(express.json())
 app.use('/profile-images', express.static(path.join(__dirname.slice(0, __dirname.length-4), 'Data/Profile images')));
+app.use('/gallery', express.static(path.join(__dirname.slice(0, __dirname.length-4), 'Data/gallery')));
+
 
 mongoose.connect('mongodb://127.0.0.1:27017/VMVB-DB')
 const conn = mongoose.connection
@@ -28,6 +31,7 @@ router.use('/job-private', jobPRouter)
 router.use('/job-restaurant', jobRRouter)
 router.use('/maintenance', maintenanceRouter)
 router.use('/decline', declineRouter)
+router.use('/declined-user', declinedUserRouter)
 
 
 

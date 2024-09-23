@@ -25,11 +25,11 @@ export class UserController{
         let emailT = req.body.email
         let pfp_pathT = req.body.pfp_path
         let credit_card_numberT = req.body.credit_card_number
-        let blockedT = req.body.blocked
+        let declinedT = false
 
         RegPendingM.insertMany({username: usernameT, password: passwordT, name: nameT, surname: surnameT,
             type: typeT, sex: sexT, address: addressT, contact_number: contact_numberT, email: emailT, pfp_path: pfp_pathT,
-            credit_card_number: credit_card_numberT, blocked: blockedT
+            credit_card_number: credit_card_numberT, declined: declinedT
         }).then(code => {
             res.json(code)
         }).catch(err => {
@@ -140,6 +140,80 @@ export class UserController{
 
         UserM.updateOne({username: usernameT}, {blocked: blockedT}).then(code => {
             res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    
+    }
+
+    getAll = (req: express.Request, res: express.Response) => {
+        UserM.find().then(data => {
+            res.json(data)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    }
+
+    setActive = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username
+        let activeT = req.body.active
+
+        UserM.findOneAndUpdate({username: usernameT}, {$set: {active: activeT}}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    }
+
+    getAllPendingRegs = (req: express.Request, res: express.Response) => {
+        RegPendingM.find().then(data => {
+            res.json(data)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    }
+
+    addNewUser = (req: express.Request, res: express.Response) => {
+        new UserM(req.body).save().then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    }
+
+    deletePendingReg = (req: express.Request, res: express.Response) => {
+        let _idT = req.body._id
+
+        RegPendingM.findByIdAndDelete(_idT).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    }
+
+    setWorksFor = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username
+        let works_forT = req.body.works_for
+
+        UserM.findOneAndUpdate({username: usernameT}, {$set: {works_for: works_forT}}).then(code => {
+            res.json(code)
+        }).catch(err => {
+            console.log(err);
+            
+        })
+    }
+
+    getUserByUsername = (req: express.Request, res: express.Response) => {
+        let usernameT = req.body.username
+
+        UserM.findOne({username: usernameT}).then(usr => {
+            res.json(usr)
         }).catch(err => {
             console.log(err);
             

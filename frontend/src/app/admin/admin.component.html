@@ -1,0 +1,130 @@
+<div class="d-flex flex-row col-10 mx-auto mt-5">
+    <div class="d-flex flex-column col-6 mx-auto me-5">
+        <caption class="fw-bold text-center"><h3>All users</h3></caption>
+        <table class="table table-info table-striped table-bordered align-self-start">
+            <thead>
+                <tr>
+                <th scope="col" class="text-center">#</th>
+                <th scope="col" class="text-center">Name</th>
+                <th scope="col" class="text-center">Surname</th>
+                <th scope="col" class="text-center">Username</th>
+                <th scope="col" class="text-center">Type</th>
+                <th scope="col" class="text-center"></th>
+                <th scope="col" class="text-center"></th>
+                <th scope="col" class="text-center"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let usr of allUsers; let ind = index" class="text-center">
+                    <td class="fw-bold">{{ind+1}}</td>
+                    <td>
+                        {{usr.name}}
+                    </td>
+                    <td>
+                        {{usr.surname}}
+                    </td>
+                    <td>
+                        {{usr.username}}
+                    </td>
+                    <td>
+                        {{usr.type}}
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="edit(usr)">Edit</button>
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="deactivate(usr)" *ngIf="usr.active">Deactivate</button>
+                        <button class="btn btn-primary" (click)="activate(usr)" *ngIf="!usr.active">Activate</button>
+                    </td>
+                    <td>
+                        <button class="btn btn-primary" (click)="unblock(usr)" *ngIf="usr.blocked">Unblock</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex flex-column col-6 mx-auto">
+        <caption class="fw-bold text-center"><h3>All firms</h3></caption>
+        <table class="table table-info table-striped table-bordered align-self-start">
+            <thead>
+                <tr>
+                <th scope="col" class="text-center">#</th>
+                <th scope="col" class="text-center">Firm name</th>
+                <th scope="col" class="text-center">Address</th>
+                <th scope="col" class="text-center">Contact number</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let firm of allFirms; let ind = index" class="text-center">
+                    <td class="fw-bold">{{ind+1}}</td>
+                    <td>
+                        {{firm.name}}
+                    </td>
+                    <td>
+                        {{firm.address}}
+                    </td>
+                    <td>
+                        {{firm.phone_number}}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="d-flex flex-column col-10 mx-auto">
+    <caption class="fw-bold text-center"><h3>All pending registrations</h3></caption>
+    <table class="table table-info table-striped table-bordered align-self-start">
+        <thead>
+            <tr>
+            <th scope="col" class="text-center">#</th>
+            <th scope="col" class="text-center">Username</th>
+            <th scope="col" class="text-center">Name</th>
+            <th scope="col" class="text-center">Surname</th>
+            <th scope="col" class="text-center">Sex</th>
+            <th scope="col" class="text-center">Address</th>
+            <th scope="col" class="text-center">Contact number</th>
+            <th scope="col" class="text-center">Email</th>
+            <th scope="col" class="text-center"></th>
+            <th scope="col" class="text-center"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let req of allPendingRegs; let ind = index" class="text-center">
+                <td class="fw-bold">{{ind+1}}</td>
+                <td>
+                    {{req.username}}
+                </td>
+                <td>
+                    {{req.name}}
+                </td>
+                <td>
+                    {{req.surname}}
+                </td>
+                <td>
+                    {{req.sex}}
+                </td>
+                <td>
+                    {{req.address}}
+                </td>
+                <td>
+                    {{req.contact_number}}
+                </td>
+                <td>
+                    {{req.email}}
+                </td>
+                <td>
+                    <button class="btn btn-primary" (click)="accept(req)">Accept</button>
+                </td>
+                <td>
+                    <button class="btn btn-primary" (click)="decline(req)">Decline</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-between col-12 mx-auto">
+        <button class="btn btn-primary" (click)="toDecoratorForm()">Add a new decorator</button>
+        <button class="btn btn-primary" (click)="toFirmForm()">Add a new firm</button>
+    </div>
+
+</div>

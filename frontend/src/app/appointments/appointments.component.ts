@@ -4,6 +4,7 @@ import { Job } from '../models/job';
 import { JobPrivateService } from '../services/job-private.service';
 import { JobRestaurantService } from '../services/job-restaurant.service';
 import { ClickEvent } from 'angular-star-rating';
+import { FirmService } from '../services/firm.service';
 
 @Component({
   selector: 'app-appointments',
@@ -21,7 +22,7 @@ export class AppointmentsComponent {
   comment: string = ""
   rating: number = -1
 
-  constructor(private jobPS: JobPrivateService, private jobRS: JobRestaurantService) { }
+  constructor(private jobPS: JobPrivateService, private jobRS: JobRestaurantService, private firmS: FirmService) { }
 
   ngOnInit(){
 
@@ -73,16 +74,47 @@ export class AppointmentsComponent {
 
   submit(job: Job){
     if(job.type == "private"){
-      this.jobPS.newCommentRating(job._id, this.comment, this.rating).subscribe(data => {
-        console.log(data);
+      this.jobPS.newCommentRating(job._id, this.comment, this.rating).subscribe(() => {
+        this.firmS.addComment(job.firm, this.comment).subscribe(() => {
+
+          let sum = 0
+          let cnt = 0
+          this.jobs_finished.forEach(job_finished => {
+            if(job_finished.firm == job.firm && job_finished.rating != -1){
+              sum += this.rating
+              cnt += 1
+            }
+          })
+          console.log(sum / cnt);
+          
+          this.firmS.setRating(job.firm, sum/cnt).subscribe(() => {
+
+            //this.ngOnInit()
+          })
+        })
         
-        this.ngOnInit()
       })
     } else if(job.type == "restaurant"){
-      this.jobRS.newCommentRating(job._id, this.comment, this.rating).subscribe(data => {
-        console.log(data);
-        
-        this.ngOnInit()
+      this.jobRS.newCommentRating(job._id, this.comment, this.rating).subscribe(() => {
+        this.firmS.addComment(job.firm, this.comment).subscribe(() => {
+
+          let sum = 0
+          let cnt = 0
+          this.jobs_finished.forEach(job_finished => {
+            if(job_finished.firm == job.firm && job_finished.rating != -1){
+              sum += job_finished.rating
+              cnt += 1              
+            }
+          })
+
+          sum += this.rating
+          cnt += 1
+          
+          this.firmS.setRating(job.firm, sum/cnt).subscribe(() => {
+
+            this.ngOnInit()
+          })
+        })
       })
     }
     

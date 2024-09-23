@@ -1,0 +1,67 @@
+<div id="register" class="d-flex flex-column justify-content-center col-10 col-md-6 mx-auto my-auto fs-5">
+    <form class="d-flex w-100 flex-wrap rounded-2 p-3 mt-3 mb-3">
+        <div class="col-12 col-md-6 mb-3 pe-3">
+            <label for="name" class="form-label">Name</label>
+            <input [(ngModel)]="name" type="text" name="name" class="form-control fs-10" id="name" >
+        </div>
+        <div class="col-12 col-md-6 mb-3">
+            <label for="address" class="form-label">Address</label>
+            <input [(ngModel)]="address" type="text" name="address" class="form-control fs-10" id="address" >
+        </div>
+        <div class="col-12 col-md-12 mb-3">
+            <label for="services" class="form-label">List of services separated by commas</label>
+            <textarea [(ngModel)]="services_string" name="services" class="form-control fs-10" id="services"></textarea>
+        </div>
+        <div class="col-12 col-md-12 mb-3">
+            <label for="prices" class="form-label">List of prices separated by commas in the same order as list of services</label>
+            <textarea [(ngModel)]="prices_string" name="prices" class="form-control fs-10" id="prices"></textarea>
+        </div>
+        <div class="col-12 col-md-12 mb-3">
+            <label class="form-label">Place a marker on the location of the firm</label>
+            <div #mapT id="map" class="mb-3 mx-auto"></div>
+        </div>
+        <div class="col-12 col-md-12 mb-3">
+            <label for="contact_number" class="form-label">Contact</label>
+            <input [(ngModel)]="contact_number" type="text" name="contact_number" class="form-control fs-10" id="contact_number" >
+        </div>
+        <div class="col-12 col-md-12 mb-3">
+            <label class="form-label">Add at least 2 decorators</label>
+            <table class="table table-info table-striped table-bordered">
+                <thead>
+                    <tr>
+                    <th scope="col" class="text-center">#</th>
+                    <th scope="col" class="text-center">Name</th>
+                    <th scope="col" class="text-center">Surname</th>
+                    <th scope="col" class="text-center"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let usr of available_decorators; let ind = index">
+                        <tr *ngIf="!added_decs[ind]">
+                            <td class="fw-bold">{{ind+1}}</td>
+                            <td>{{usr.name}}</td>
+                            <td>{{usr.surname}}</td>
+                            <td><button class="btn btn-primary" (click)="decAdded(usr, ind)">Add decorator</button></td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-12 col-md-6 mb-3 pe-3">
+            <label for="leave_start" class="form-label">Anual leave start</label>
+            <input [(ngModel)]="leave_start" type="date" name="leave_start" class="form-control fs-10" id="leave_start" >
+        </div>
+        <div class="col-12 col-md-6 mb-3">
+            <label for="leave_end" class="form-label">Anual leave end</label>
+            <input [(ngModel)]="leave_end" type="date" name="leave_end" class="form-control fs-10" id="leave_end" >
+        </div>
+
+        <div class="col-12 col-md-12 mb-3 alert alert-danger m-2" role="alert" *ngIf="message != ''">
+            {{message}}
+        </div>
+
+        <div class="col-12 col-md-12 mb-3">
+            <button class="btn btn-primary" (click)="add()" [disabled]="employees.length < 0">Add a new firm</button>
+        </div>
+    </form>
+</div>

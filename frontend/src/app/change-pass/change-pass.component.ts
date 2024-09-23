@@ -15,35 +15,37 @@ export class ChangePassComponent {
   new_pass: string = ""
   conf_pass: string = ""
   message: string = ""
-  logged: User = new User()
+  username: string = ""
+  found: User = new User()
 
   constructor(private router: Router, private serviceU: UserService) { }
 
-  ngOnInit(){
-    let x = localStorage.getItem("logged");
-    if(x) this.logged = JSON.parse(x)
-  }
-
   change_pass(){
-    const pass_regex = /^(?!\d)(?!\W)(?=.*\W)(?=.*[A-Z])(?=(.*[a-z]){3,})(?=.*[0-9]).{6,10}$/g
-    if(pass_regex.exec(this.new_pass) == null){
-      this.message = "Wrong password format"
-    } else {
-      if(this.old_pass != this.logged.password){
-        this.message = "Wrong old password"
+    this.serviceU.getUserByUsername(this.username).subscribe(usr => {
+      this.found = usr
+      console.log(usr);
+      
+      this.old_pass = CryptoES.SHA256(this.old_pass).toString()
+      const pass_regex = /^(?!\d)(?!\W)(?=.*\W)(?=.*[A-Z])(?=(.*[a-z]){3,})(?=.*[0-9]).{6,10}$/g
+
+      if(pass_regex.exec(this.new_pass) == null){
+        this.message = "Wrong password format"
       } else {
-        if(this.conf_pass != this.new_pass){
-          this.message = "Confirmed password is not the same"
+        if(this.old_pass != this.found.password){
+          this.message = "Wrong old password"
         } else {
-          this.new_pass = CryptoES.SHA256(this.new_pass).toString()
-          this.serviceU.changePassword(this.logged.username, this.new_pass).subscribe(data => {
-            this.message = ""
-            localStorage.removeItem("logged")
-            this.router.navigate([""])
-          })
+          if(this.conf_pass != this.new_pass){
+            this.message = "Confirmed password is not the same"
+          } else {
+            this.new_pass = CryptoES.SHA256(this.new_pass).toString()
+            this.serviceU.changePassword(this.username, this.new_pass).subscribe(data => {
+              this.message = ""
+              this.router.navigate([""])
+            })
+          }
         }
       }
-    }
+    })
   }
 
 }

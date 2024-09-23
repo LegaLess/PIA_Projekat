@@ -5,6 +5,7 @@ import { JobRestaurantService } from '../services/job-restaurant.service';
 import { Job } from '../models/job';
 import { MaintenanceService } from '../services/maintenance.service';
 import { Maintenance } from '../models/maintenance';
+import { FirmService } from '../services/firm.service';
 
 @Component({
   selector: 'app-maintenance-page',
@@ -20,8 +21,13 @@ export class MaintenancePageComponent {
   jobs_under_maintenance: Job[] = []
   show_success: boolean = false
   released_jobs: Job[] = []
+  anual_leave_start: Date = new Date
+  anual_leave_end: Date = new Date
+  message: string = ""
 
-  constructor(private jobPS: JobPrivateService, private jobRS: JobRestaurantService, private mainS: MaintenanceService) { }
+  constructor(private jobPS: JobPrivateService, private jobRS: JobRestaurantService, private mainS: MaintenanceService,
+    private firmS: FirmService
+  ) { }
 
   ngOnInit(){
     this.jobs = []
@@ -82,31 +88,42 @@ export class MaintenancePageComponent {
                           ((request_date.getHours() < 10) ? '0' : '') + request_date.getHours() + ':' +
                           ((request_date.getMinutes() < 10) ? '0' : '') + request_date.getMinutes()
 
-    this.mainS.addNew(job.firm, request_date_string, this.logged.username, job._id, job.type).subscribe(data => {
-      console.log(data);
+    this.firmS.getAllSearch(job.firm, '').subscribe(data => {
 
-      if(job.type == "private"){
-        this.jobPS.setMaintenance(job._id, true).subscribe(data => {
-          console.log(data);
-
-          this.show_success = true
-          setTimeout(() => {
-            this.show_success = false
-            this.ngOnInit()
-          }, 4000);
-        })
+      this.anual_leave_start = new Date(data[0].anual_leave.split(' ')[0])
+      this.anual_leave_end = new Date(data[0].anual_leave.split(' ')[1])
+      if(request_date >= this.anual_leave_start && request_date <= this.anual_leave_end){
+        this.message = "The firm is on an anual leave at this time"
       } else {
-        this.jobRS.setMaintenance(job._id, true).subscribe(data => {
-          console.log(data);
+        this.message = ""
 
-          this.show_success = true
-          setTimeout(() => {
-            this.show_success = false
-            this.ngOnInit()
-          }, 4000);
+        this.mainS.addNew(job.firm, request_date_string, this.logged.username, job._id, job.type).subscribe(data => {
+          console.log(data);
+    
+          if(job.type == "private"){
+            this.jobPS.setMaintenance(job._id, true).subscribe(data => {
+              console.log(data);
+    
+              this.show_success = true
+              setTimeout(() => {
+                this.show_success = false
+                this.ngOnInit()
+              }, 4000);
+            })
+          } else {
+            this.jobRS.setMaintenance(job._id, true).subscribe(data => {
+              console.log(data);
+    
+              this.show_success = true
+              setTimeout(() => {
+                this.show_success = false
+                this.ngOnInit()
+              }, 4000);
+            })
+          }
+    
         })
       }
-
     })
   }
 

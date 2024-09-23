@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { UserService } from '../services/user.service';
 import CryptoES from 'crypto-es'
+import { DeclinedUserService } from '../services/declined-user.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -13,7 +15,7 @@ export class RegisterComponent {
   password: string = "" // TODO ekriptovati password
   name: string = ""
   surname: string = ""
-  type: string = "owner"
+  type: string = "Owner"
   sex: string = ""
   address: string = ""
   contact_number: string = ""
@@ -24,9 +26,25 @@ export class RegisterComponent {
   message_password: string = ""
   message_card: string = ""
   message_pfp: string = ""
+  message_username: string = ""
+  message_email: string = ""
   resolved: boolean = false
+  blocked_usernames: string[] = []
+  blocked_emails: string[] = []
 
-  constructor(private userS: UserService) { }
+  constructor(private userS: UserService, private dUserS: DeclinedUserService, private router: Router) { }
+
+  ngOnInit(){
+    this.blocked_emails = []
+    this.blocked_usernames = []
+
+    this.dUserS.getAll().subscribe(data => {
+      data.forEach(dec => {
+        this.blocked_emails.push(dec.email)
+        this.blocked_usernames.push(dec.username)
+      })
+    })
+  }
 
   fileSelected(event: any){
       if (event.target.files && event.target.files.length > 0) {
@@ -85,6 +103,16 @@ export class RegisterComponent {
     } else {
       this.message_card = ""
     }
+    if(this.blocked_emails.includes(this.email)){
+      this.message_email = "That email is blocked"
+    } else {
+      this.message_email = ""
+    }
+    if(this.blocked_usernames.includes(this.username)){
+      this.message_username = "That username is blocked"
+    } else {
+      this.message_username = ""
+    }
     if(this.username == "" || this.password == "" || this.name == "" || this.surname == "" || this.type == "" || this.sex == "" ||
       this.address == "" || this.contact_number == "" || this.email == "" || this.credit_card_number == ""
     ){
@@ -92,7 +120,9 @@ export class RegisterComponent {
     } else {
       this.message = ""
     }
-    if(this.message != "" || this.message_password != "" || this.message_card != "" || this.message_pfp != "") return
+    if(this.message != "" || this.message_password != "" || this.message_card != "" || this.message_pfp != "" || 
+      this.message_username != "" || this.message_email != ""
+    ) return
 
     const fd = new FormData()
     fd.append('username', this.username)
@@ -119,6 +149,7 @@ export class RegisterComponent {
     else fd.append('pfp_path', "default.jpg")
     this.userS.register(fd).subscribe(res => {
       console.log(res)
+      this.router.navigate([''])
     })
 
   }

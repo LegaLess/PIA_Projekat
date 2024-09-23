@@ -11,6 +11,7 @@ export class HeaderComponent {
 
   logged: User = new User()
   logged_bool: boolean = false
+  admin_bool: boolean = false
 
   constructor(private router: Router) { }
 
@@ -27,6 +28,7 @@ export class HeaderComponent {
 
   checkLogIn(){
     let x = localStorage.getItem('logged')
+    let y = localStorage.getItem('admin')
     if(x) {
       this.logged = JSON.parse(x)
       this.logged_bool = true;
@@ -34,6 +36,14 @@ export class HeaderComponent {
     else {
       this.logged_bool = false
     }
+
+    if(y) {
+      this.admin_bool = true;
+    }
+    else {
+      this.admin_bool = false
+    }
+
   }
 
   isActive(comp: string){
@@ -42,6 +52,7 @@ export class HeaderComponent {
 
   logout(){
     localStorage.removeItem('logged')
+    localStorage.removeItem('admin')
     this.ngOnInit()
     this.router.navigate([""])
   }

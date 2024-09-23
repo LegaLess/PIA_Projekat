@@ -1,0 +1,11 @@
+#map{
+    height: 40vh;
+}
+
+#register {
+    min-height: 100vh;
+}
+
+#register form{
+    background-color: rgba(13,202,240,0.8);
+}
